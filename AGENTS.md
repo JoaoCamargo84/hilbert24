@@ -4,8 +4,8 @@ Begin with [the project overview](README.md) and the [subject index](docs/README
 
 ## Where work belongs
 
-- Read the [layout and import rules](docs/shared/architecture.md). The top-level import is `Hilbert24`. Keep existing `ProofsWithoutSyntax` imports and `PWS` declarations usable.
-- Use the [classical propositional guides](docs/classical/propositional/README.md) for the existing theorems. For new first-order work begin with the [scope and milestones](docs/classical/first-order/README.md). Keep calculations that compare two logics in `Hilbert24/Comparisons/`.
+- Read the [layout and import rules](docs/shared/architecture.md). Put new mathematics under `Logics/`. The public imports are `Logics` and `Hilbert24`. Keep existing `ProofsWithoutSyntax` imports and `PWS` declarations usable.
+- Use the [classical propositional guides](docs/classical/propositional/README.md) for the existing theorems. For new first-order work begin with the [scope and milestones](docs/classical/first-order/README.md). Keep calculations that compare two logics in `Logics/Comparisons/`.
 - A plan, an import that builds and a theorem in the literature each give different information. Require a checked Lean declaration before labelling a result formalized.
 
 ## Mathematical conventions
@@ -19,10 +19,12 @@ Begin with [the project overview](README.md) and the [subject index](docs/README
 ## Change and check
 
 1. Work from the directory containing `lakefile.toml`. Preserve other contributors’ changes. Use UTF-8 for Lean and Markdown.
-2. During iteration run `lake build` followed by the module name, for example `lake build Hilbert24.Classical.FirstOrder`. For an integrated result run `lake build` and the applicable [audits](docs/shared/verification.md).
+2. During iteration run `lake build` followed by the module name, for example `lake build Logics.Classical.FirstOrder`. For an integrated result run `lake build` and the applicable [audits](docs/shared/verification.md).
 3. Do not introduce `sorry`, `admit`, `native_decide` or new axioms. Check concrete decisions with `decide +kernel`. Audit new main theorems with `#print axioms`. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. Run at most two memory-intensive evaluation modules at once.
 4. Keep the original mathematical statement and regression tests intact. Document a necessary correction explicitly. A failed strategy or an unsuccessful bounded search leaves the theorem undecided.
 5. For Python work use the [experiment guide](docs/classical/propositional/experiments.md). Record the bounds and seed. Check the fixed conclusion, permitted rules and graph isomorphism of witnesses. For LK\*W use literal axioms and `any_c=False`. Full LK also permits compound identity and contraction on disjunctions.
+
+For a new headline result, agree on the exact statement and its definitions before proving it. Follow the [reference procedure](verification/README.md) when adding a Comparator target. Use an independently reviewed revision for the challenge.
 
 ## Documentation
 

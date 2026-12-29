@@ -1,8 +1,12 @@
 # Classical propositional logic
 
-[All logics](../../README.md) · [Lean entry point](../../../Hilbert24/Classical/Propositional.lean) · [Open questions](../../../OPEN_QUESTIONS.md#classical-propositional-logic)
+[All logics](../../README.md) · [Lean entry point](../../../Logics/Classical/Propositional.lean) · [Open questions](../../../OPEN_QUESTIONS.md#classical-propositional-logic)
 
 The [article](../../../articles/classical-propositional/main.pdf) states the main results and compares them with the literature. These guides explain the definitions, give examples and point to the Lean declarations. Start with the [classification theorem](proof-identity.md) for the main result or with [Hughes’s theorem](hughes-theorem.md) for the definitions.
+
+## Other presentations in the literature
+
+Hughes also treats homogeneous proofs for simple propositions using dualizing graphs in [§7 of *First-order proofs without syntax*](https://arxiv.org/abs/1906.11236v1). Keep the restrictions of that construction explicit when comparing it with the formalized propositional theorem. For the [implication–negation fragment](../../../Logics/Classical/Propositional/ImplicationNegation/README.md), the comparison with [relevance and entailment](../../substructural/README.md) instead varies the structural rules.
 
 ## Proofs, graphs and identity
 

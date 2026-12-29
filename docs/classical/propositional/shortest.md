@@ -104,7 +104,7 @@ test to decide whether any Mix-free representative exists.
 Take a sequent Γ whose addresses are pairwise incomparable and whose
 root set is finite. Let `hi : Incomp Γ`, `hf : (rootsOf Γ).Finite`
 and `X : Annals Γ`. The two main equivalences are in
-[LKStarShortestAnswer.lean](../../../ProofsWithoutSyntax/LKStarShortestAnswer.lean).
+[LKStarShortestAnswer.lean](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarShortestAnswer.lean).
 
 ```lean
 DP.solve ⟨false, false⟩ X hf = some n ↔ IsLeast (weakLengths false X) n
@@ -275,25 +275,25 @@ These bounded tests exercise the implementation only.
 
 | Module | Contents |
 |---|---|
-| [LKStarShortestSize.lean](../../../ProofsWithoutSyntax/LKStarShortestSize.lean) | Root support and the exact accounting identity |
-| [LKStarShortestCore.lean](../../../ProofsWithoutSyntax/LKStarShortestCore.lean) | Pruning inequalities, length sets and optimality of collection |
-| [LKStarShortestForest.lean](../../../ProofsWithoutSyntax/LKStarShortestForest.lean) | Recursive score, realization and least length from any decoding |
-| [LKStarShortestMix.lean](../../../ProofsWithoutSyntax/LKStarShortestMix.lean) | Finite sum, Mix criterion and the sharp five-root example |
-| [LKStarShortestDepth.lean](../../../ProofsWithoutSyntax/LKStarShortestDepth.lean) | Path length in ordinary full LK |
-| [LKStarShortestExamples.lean](../../../ProofsWithoutSyntax/LKStarShortestExamples.lean) | Root-bound equality and the pair construction |
-| [LKStarShortestGap.lean](../../../ProofsWithoutSyntax/LKStarShortestGap.lean) | Arbitrarily large gap on a fixed three-root target for each k |
-| [LKStarShortestReserve.lean](../../../ProofsWithoutSyntax/LKStarShortestReserve.lean) | Costs for combining empty conjunction copies and replacing Mix |
-| [LKStarShortestUpper.lean](../../../ProofsWithoutSyntax/LKStarShortestUpper.lean) | Exposure under disjunctions and the quantitative upper bound |
-| [LKStarShortestRules.lean](../../../ProofsWithoutSyntax/LKStarShortestRules.lean) | Permitted rules and length sets for both calculi |
-| [LKStarShortestStock.lean](../../../ProofsWithoutSyntax/LKStarShortestStock.lean) | Finite sets of possible input addresses and formulas |
-| [LKStarShortestCell.lean](../../../ProofsWithoutSyntax/LKStarShortestCell.lean) | Drawing states and operations for the rules |
-| [LKStarShortestTable.lean](../../../ProofsWithoutSyntax/LKStarShortestTable.lean) | Recurrence, minimum cost per state and soundness |
-| [LKStarShortestCover.lean](../../../ProofsWithoutSyntax/LKStarShortestCover.lean) | Coverage up to relabelling with no increase in cost |
-| [LKStarShortestTarget.lean](../../../ProofsWithoutSyntax/LKStarShortestTarget.lean) | Comparison to a decoding over the original target |
-| [LKStarShortestScan.lean](../../../ProofsWithoutSyntax/LKStarShortestScan.lean) | Round bound and comparison at the last round |
-| [LKStarShortestAnswer.lean](../../../ProofsWithoutSyntax/LKStarShortestAnswer.lean) | Exact value and empty-class theorems |
-| [LKStarShortestShallow.lean](../../../ProofsWithoutSyntax/LKStarShortestShallow.lean) | Conjunction counts on a single layer of roots |
-| [LKStarShortestSharp.lean](../../../ProofsWithoutSyntax/LKStarShortestSharp.lean) | Lower bound and the exact three-step surcharge per Mix |
+| [LKStarShortestSize.lean](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarShortestSize.lean) | Root support and the exact accounting identity |
+| [LKStarShortestCore.lean](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarShortestCore.lean) | Pruning inequalities, length sets and optimality of collection |
+| [LKStarShortestForest.lean](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarShortestForest.lean) | Recursive score, realization and least length from any decoding |
+| [LKStarShortestMix.lean](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarShortestMix.lean) | Finite sum, Mix criterion and the sharp five-root example |
+| [LKStarShortestDepth.lean](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarShortestDepth.lean) | Path length in ordinary full LK |
+| [LKStarShortestExamples.lean](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarShortestExamples.lean) | Root-bound equality and the pair construction |
+| [LKStarShortestGap.lean](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarShortestGap.lean) | Arbitrarily large gap on a fixed three-root target for each k |
+| [LKStarShortestReserve.lean](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarShortestReserve.lean) | Costs for combining empty conjunction copies and replacing Mix |
+| [LKStarShortestUpper.lean](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarShortestUpper.lean) | Exposure under disjunctions and the quantitative upper bound |
+| [LKStarShortestRules.lean](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarShortestRules.lean) | Permitted rules and length sets for both calculi |
+| [LKStarShortestStock.lean](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarShortestStock.lean) | Finite sets of possible input addresses and formulas |
+| [LKStarShortestCell.lean](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarShortestCell.lean) | Drawing states and operations for the rules |
+| [LKStarShortestTable.lean](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarShortestTable.lean) | Recurrence, minimum cost per state and soundness |
+| [LKStarShortestCover.lean](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarShortestCover.lean) | Coverage up to relabelling with no increase in cost |
+| [LKStarShortestTarget.lean](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarShortestTarget.lean) | Comparison to a decoding over the original target |
+| [LKStarShortestScan.lean](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarShortestScan.lean) | Round bound and comparison at the last round |
+| [LKStarShortestAnswer.lean](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarShortestAnswer.lean) | Exact value and empty-class theorems |
+| [LKStarShortestShallow.lean](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarShortestShallow.lean) | Conjunction counts on a single layer of roots |
+| [LKStarShortestSharp.lean](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarShortestSharp.lean) | Lower bound and the exact three-step surcharge per Mix |
 
 Reproduce from the repository root with Lean and Mathlib 4.36.0.
 

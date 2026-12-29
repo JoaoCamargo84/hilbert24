@@ -158,7 +158,7 @@ class HughesTests(unittest.TestCase):
 
     def test_lean_sample(self):
         """The Lean file is the current output of the export."""
-        path = Path(__file__).resolve().parents[2]/'ProofsWithoutSyntax'/'LKStarHughesSample.lean'
+        path = Path(__file__).resolve().parents[2] / 'Logics/Classical/Propositional/ProofsWithoutSyntax'/'LKStarHughesSample.lean'
         self.assertEqual(path.read_text(encoding='utf-8'), export_g8h.text())
 
     def test_trace(self):

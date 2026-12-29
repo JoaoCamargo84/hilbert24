@@ -34,4 +34,4 @@ The targets are Hughes’s Theorems 6.2, 6.3 and 6.4. Use the same signatures, v
 - **Completeness.** From validity, obtain a proof over the specified target. Identify the syntactic completeness result used, its formal status and any conversion between representations. Restore the target occurrence map after any preprocessing.
 - **Equivalence.** Combine the two implications only after comparing their hypotheses. A theorem for closed, unit-free or rectified inputs must retain that qualifier until the reduction from the full language is proved.
 
-Check the [nullary fragment](../../../Hilbert24/Comparisons/README.md) separately. Agreement about which formulas are valid does not establish that the two notions of proof have the same equivalence classes.
+Check the [nullary fragment](../../../Logics/Comparisons/README.md) separately. Agreement about which formulas are valid does not establish that the two notions of proof have the same equivalence classes.

@@ -1,6 +1,6 @@
 """The Lean data of the Mix-free cuts in the sample `mixfree` of check_g8h.py.
 
-Prints ProofsWithoutSyntax/LKStarHughesSample.lean. Every input is written as a derivation,
+Prints Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarHughesSample.lean. Every input is written as a derivation,
 which the kernel checks. The list has the cut formulas whose first literal is p. Lean adds
 the cuts with p and its dual exchanged.
 """

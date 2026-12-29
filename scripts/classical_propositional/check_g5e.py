@@ -4,7 +4,7 @@ Run from the repository root:  python -B scripts/classical_propositional/check_g
 
 The model of scripts/classical_propositional/lk_weak.py names occurrences by identifiers, so address
 transport is not checked here; the Lean development proves it. This script follows
-the strategy of ProofsWithoutSyntax/LKStarFNorm.lean on explicit derivations:
+the strategy of Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarFNorm.lean on explicit derivations:
 
 * E, one layer per step, on compound identities with negative literals;
 * contraction of a disjunction: expose both copies as binary introductions by

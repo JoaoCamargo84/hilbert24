@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Logics.Classical.Propositional",
+  "theorem_names": [
+    "PWS.soundness_and_completeness",
+    "PWS.LKStar.Unified.full_identity",
+    "PWS.LKStar.Units.Unified.full_identity",
+    "PWS.LKStar.Image.full_image_iff",
+    "PWS.LKStar.Atomic.compose_congr",
+    "PWS.LKStar.Compound.elimination",
+    "PWS.LKStar.G12.a3",
+    "PWS.LKStar.G12.a4",
+    "PWS.LKStar.Syn.mixless_least",
+    "PWS.LKStar.Shortest.DP.weak_mixfree_minimum",
+    "PWS.LKStar.Shortest.DP.full_minimum"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

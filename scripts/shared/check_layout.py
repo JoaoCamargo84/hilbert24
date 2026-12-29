@@ -9,7 +9,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 IMPORT = re.compile(r"^(?:(?:public|meta)\s+)*import\s+([\w.]+)\b", re.MULTILINE)
-ENTRY = "Hilbert24"
+ENTRY = "Logics"
+BRIDGE = "Hilbert24"
 OLD = "ProofsWithoutSyntax"
 PROP = ENTRY + ".Classical.Propositional"
 FIRST = ENTRY + ".Classical.FirstOrder"
@@ -43,25 +44,38 @@ def imports(path):
 
 def check(root):
     modules = {}
-    for package in (ENTRY, OLD):
-        for path in [root / (package + ".lean"), *(root / package).rglob("*.lean")]:
-            if path.is_file():
-                name = ".".join(path.relative_to(root).with_suffix("").parts)
-                modules[name] = path
+    prop_dir = root / "Logics" / "Classical" / "Propositional"
+    for package, base in ((ENTRY, root), (BRIDGE, root / "compat"), (OLD, prop_dir)):
+        for path in [base / (package + ".lean"), *(base / package).rglob("*.lean")]:
+            if not path.is_file():
+                continue
+            if package == ENTRY and (path.is_relative_to(prop_dir / OLD)
+                                     or path == prop_dir / (OLD + ".lean")):
+                continue
+            name = ".".join(path.relative_to(base).with_suffix("").parts)
+            modules[name] = path
+    for name, path in modules.items():
+        if within(name, BRIDGE):
+            dst = ENTRY + name[len(BRIDGE):]
+            if dst not in modules or imports(path) != {dst}:
+                yield f"{name} must forward to {dst}"
     # One independent entry point per logic. The propositional entry must
     # continue to expose the complete historical umbrella.
-    for source, target in ((ENTRY, PROP), (ENTRY, FIRST), (PROP, OLD)):
+    for source, target in ((BRIDGE, ENTRY), (ENTRY, PROP), (ENTRY, FIRST), (PROP, OLD)):
         if source not in modules or target not in imports(modules[source]):
             yield f"{source} must import {target}"
     for name, path in modules.items():
-        if within(name, OLD):
+        if within(name, BRIDGE):
             continue
         for other in sorted(imports(path)):
+            if within(other, BRIDGE) or (within(name, OLD) and within(other, ENTRY)):
+                yield f"{name} imports a higher-level entry point {other}"
+                continue
             if not (within(other, ENTRY) or within(other, OLD)):
                 continue
             if other not in modules:
                 yield f"{name} imports missing module {other}"
-            if name == ENTRY or within(name, COMPARISONS):
+            if name == ENTRY or within(name, COMPARISONS) or within(name, OLD):
                 continue
             if within(name, SHARED):
                 allowed = within(other, SHARED)

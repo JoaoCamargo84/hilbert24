@@ -12,6 +12,16 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "ProofsWithoutSyntax"
+srcDir = "Logics/Classical/Propositional"
+
+[[lean_lib]]
+name = "Logics"
 
 [[lean_lib]]
 name = "Hilbert24"
+srcDir = "compat"
+globs = ["Hilbert24.**"]
+
+[[lean_lib]]
+name = "Challenge"
+srcDir = "verification"

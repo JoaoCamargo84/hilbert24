@@ -1,6 +1,6 @@
 """The Lean data of the Mix-free LK* proofs with at most three links.
 
-Writes ProofsWithoutSyntax/LKStarAgreementProofs*.lean. The proofs are over one atom, use every
+Writes Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarAgreementProofs*.lean. The proofs are over one atom, use every
 leaf, and their formulas have at most two nested connectives. They are grouped by their contexts,
 in the order in which Lean goes through all contexts. Lean checks that the list is complete.
 """
@@ -211,7 +211,7 @@ theorem walked_two : Walked 2 (pools 2) twos := walk_spec (by decide +kernel)
 
 
 def main():
-    root = Path(__file__).resolve().parents[2]/'ProofsWithoutSyntax'
+    root = Path(__file__).resolve().parents[2] / 'Logics/Classical/Propositional/ProofsWithoutSyntax'
     for name, text in modules():
         (root/f'{name}.lean').write_text(text, encoding='utf-8', newline='\n')
 

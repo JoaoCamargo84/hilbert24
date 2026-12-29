@@ -231,7 +231,7 @@ proof translates to it, with or without weakening and Mix (`Figure.no_sequent_pr
 ## 7. Carbone's separated proofs
 
 Carbone (*A new mapping between combinatorial proofs and sequent calculus proofs read out from logical flow graphs*, Information and Computation 208, 2010) calls a combinatorial proof separated if no link joins two literals on different sides of a conjunction. The
-paper calls it an open problem to find a criterion for the graphs of classical proofs. For combinatorial proofs the join test is one. Two claims of the paper are false (`Carbone`, in [LKStarCarbone](../../../ProofsWithoutSyntax/LKStarCarbone.lean)).
+paper calls it an open problem to find a criterion for the graphs of classical proofs. For combinatorial proofs the join test is one. Two claims of the paper are false (`Carbone`, in [LKStarCarbone](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarCarbone.lean)).
 
 1. *Every separated combinatorial proof is the translation of a proof in LK* (p. 508, item 2). The paper's own Figure 5 is the ten-vertex proof with three formulas q̄ in place of one. It is separated and fails the join test (`Fig5.not_surjective`).
 2. *One can always construct a proof in LK with the same links* (p. 505). Over p̄ ∧ q̄, p̄, q̄, r̄, p ∧ (q ∧ r) there is a separated combinatorial proof whose links come from no proof in LK, whatever edges are chosen (`Links.construction_fails`).
@@ -308,14 +308,14 @@ correct nets and their conclusion, and the strategy stops exactly at nets withou
 | Evaluation of all results of a small cut | `LKStarHughes` + `Coded`, `Prune`, `Moves`, `Search`, `Derive`, `Check`, `Compose`, `Rigid`, `Twin`, `Verdict`, `Listed`, `Named` |
 | The 308 cuts | `LKStarHughes` + `Sample`, `Tally`, `Half0`, `Half1`, `Counts`, `Packs`, `Edges`, `Fills`, `Options`, `Fit`, `Whole`, `Cover0`, `Cover1`, `Exact` |
 | Single uses: `Clean`, `Ordered`, `Bridged` | `LKStarAgreement` + `Clean`, `Step`, `Compound`, `Whole`, `Literal`, `Fuse`, `Criterion`, `Ordered`, `OrderedInvariant`, `Contact`, `Trace`, `Bridge`, `Gap`, `Invariant` |
-| Their converses | `LKStarG12Mass` to [LKStarG12Shared](../../../ProofsWithoutSyntax/LKStarG12Shared.lean) |
-| `Separate`, the refuted conjecture and the decision | [LKStarG13Separate](../../../ProofsWithoutSyntax/LKStarG13Separate.lean), [LKStarG13Balance](../../../ProofsWithoutSyntax/LKStarG13Balance.lean), [LKStarG13SeparateDecide](../../../ProofsWithoutSyntax/LKStarG13SeparateDecide.lean) |
+| Their converses | `LKStarG12Mass` to [LKStarG12Shared](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarG12Shared.lean) |
+| `Separate`, the refuted conjecture and the decision | [LKStarG13Separate](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarG13Separate.lean), [LKStarG13Balance](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarG13Balance.lean), [LKStarG13SeparateDecide](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarG13SeparateDecide.lean) |
 | One kind of connective | `LKStarG11Cut` + `Trace`, `Loop`, `Needed`, `Tidy`, `Eager`, `Pure`, `Mixed` |
-| Rankings and `Timing` | `LKStarG12` + `Strands`, `Incidence`, `PathRead` to `PathDecide`, `TimingWords`, `Timing`, `A6`, `TimingLinked`, `TimingDelay`, and [LKStarG13Rankings](../../../ProofsWithoutSyntax/LKStarG13Rankings.lean), [LKStarG13Timing](../../../ProofsWithoutSyntax/LKStarG13Timing.lean) |
+| Rankings and `Timing` | `LKStarG12` + `Strands`, `Incidence`, `PathRead` to `PathDecide`, `TimingWords`, `Timing`, `A6`, `TimingLinked`, `TimingDelay`, and [LKStarG13Rankings](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarG13Rankings.lean), [LKStarG13Timing](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarG13Timing.lean) |
 | Rectangles, `Exact` and `Intersect` | `LKStarG12` + `Windows`, `Corners`, `ProbeLaws` to `ProbeNamed`, `Spectrum`, `Criteria`, `A3`, `A4`, `A3Examples`, `A4Examples`, and `LKStarG13` + `Norm`, `Listing`, `Program`, `Rows`, `Contracted`, `ContractedCases` |
 | Time of collection | `LKStarAgreement` + `Apart`, `Time`, `Delay`, `Between`, and `LKStarG11Cut` + `Time`, `Calm`, `Clock` |
-| Partial results on the open question | `LKStarG12Bound` to [LKStarG12PeakChoice](../../../ProofsWithoutSyntax/LKStarG12PeakChoice.lean), namespace `G12.Outer` |
-| The sequent image, the ten vertices, Carbone | `LKStarMcKinley` + `Tight`, `Preserve`, `Claim`, `Figure`, and [LKStarCarbone](../../../ProofsWithoutSyntax/LKStarCarbone.lean) |
+| Partial results on the open question | `LKStarG12Bound` to [LKStarG12PeakChoice](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarG12PeakChoice.lean), namespace `G12.Outer` |
+| The sequent image, the ten vertices, Carbone | `LKStarMcKinley` + `Tight`, `Preserve`, `Claim`, `Figure`, and [LKStarCarbone](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarCarbone.lean) |
 | McKinley: correctness | `LKStarMcKinley` + `Alternate`, `Shape`, `Nodes`, `Correct`, `Paths`, `Def32`, and `LKStarG12` + `Run`, `Divide`, `Kingdom`, `Hull` |
 | McKinley: reductions and strategy | `LKStarMcKinley` + `Arms`, `Trees`, `Runs`, `Nets`, `Steps`, `Kingdom`, `Empire`, `Region`, `Strategy`, `Normal`, `Lemma60` |
 | McKinley: comparison and Example 15 | `LKStarMcKinley` + `Reach`, `Smaller`, `Signed`, `Yank`, `Tree`, `Bound`, `Names`, `Sweep`, `Fine`, `Slim`, `Rows`, `Example15`, `Example15Run`, and the later modules of `LKStarAgreement` and `LKStarG11Cut` |

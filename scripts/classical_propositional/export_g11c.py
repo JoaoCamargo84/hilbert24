@@ -1,6 +1,6 @@
 """The Lean data of all Mix-free proofs with at most three links.
 
-Prints ProofsWithoutSyntax/LKStarG11CutSmall.lean. The proofs are those of `proofs(3, 2)` in
+Prints Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarG11CutSmall.lean. The proofs are those of `proofs(3, 2)` in
 check_g8h.py, each written as a derivation. They are grouped by the number of links and by
 the formulas of the roots. The groups have the order in which Lean lists the contexts.
 """

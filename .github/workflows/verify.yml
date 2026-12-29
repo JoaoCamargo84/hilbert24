@@ -1,0 +1,89 @@
+name: Verify Lean
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      reference:
+        description: Reviewed commit or tag containing the reference challenge
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  LEAN_NUM_THREADS: "2"
+
+jobs:
+  project:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check documentation and import boundaries
+        run: |
+          python3 -B scripts/check_docs.py
+          python3 -B scripts/shared/check_layout.py
+      - name: Install Bubblewrap
+        run: sudo apt-get update && sudo apt-get install -y bubblewrap
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+      - name: Build and audit the public declarations
+        run: |
+          lake build
+          lake env lean scripts/shared/audit_imports.lean
+          python3 -B verification/audit.py
+      - name: Replay the default targets
+        if: github.event_name != 'release'
+        run: lake check
+      - name: Replay with the additional kernels
+        if: github.event_name == 'release'
+        run: lake check --paranoid
+
+  compare:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Check out the reviewed reference
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || inputs.reference }}
+          persist-credentials: false
+      - name: Install Bubblewrap
+        run: sudo apt-get update && sudo apt-get install -y bubblewrap
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+      - name: Export the reviewed theorem types and dependencies
+        run: |
+          git rev-parse HEAD
+          python3 -B verification/audit.py --export "$RUNNER_TEMP/reference.ndjson"
+      - name: Check out the proposed revision separately
+        uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - name: Reuse dependencies when the manifests agree
+        run: |
+          if cmp -s lake-manifest.json candidate/lake-manifest.json; then
+            mkdir candidate/.lake
+            mv .lake/packages candidate/.lake/packages
+          fi
+      - name: Compare using the reference toolchain and configuration
+        run: |
+          lake_bin="$(elan which lake)"
+          cd candidate
+          git rev-parse HEAD
+          "$lake_bin" comparator --config="$GITHUB_WORKSPACE/comparator.json" \
+            --challenge-from-export="$RUNNER_TEMP/reference.ndjson"

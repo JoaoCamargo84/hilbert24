@@ -58,7 +58,7 @@ class AgreementTests(unittest.TestCase):
 
 class ExportTests(unittest.TestCase):
     def test_small_module_is_the_export(self):
-        path = Path(__file__).resolve().parents[2]/'ProofsWithoutSyntax'/'LKStarG11CutSmall.lean'
+        path = Path(__file__).resolve().parents[2] / 'Logics/Classical/Propositional/ProofsWithoutSyntax'/'LKStarG11CutSmall.lean'
         self.assertEqual(export_g11c.text(), path.read_text(encoding='utf-8'))
 
 

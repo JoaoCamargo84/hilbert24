@@ -1,6 +1,6 @@
 # Language, binding and semantics
 
-[First-order plan](README.md) · [Syntax entry point](../../../Hilbert24/Classical/FirstOrder/Syntax.lean)
+[First-order plan](README.md) · [Syntax entry point](../../../Logics/Classical/FirstOrder/Syntax.lean)
 
 ## Proposed scope
 
@@ -12,11 +12,11 @@ A formula may have free parameters. Evaluate it relative to an interpretation an
 
 | Lean file | Data to represent | First obligation |
 |---|---|---|
-| [Signature](../../../Hilbert24/Classical/FirstOrder/Syntax/Signature.lean) | Families of function and predicate symbols indexed by arity | Distinguish a nullary function, a nullary predicate and a logical constant. |
-| [Term](../../../Hilbert24/Classical/FirstOrder/Syntax/Term.lean) | Free parameters, bound variables in a context of length $n$, applications with the required number of arguments | Weaken a term under a binder without capturing a parameter. |
-| [Formula](../../../Hilbert24/Classical/FirstOrder/Syntax/Formula.lean) | Literals with polarity, $\top,\bot,\land,\lor,\forall,\exists$ in negation normal form | Define duality and prove that dualizing twice returns the original formula. |
-| [Substitution](../../../Hilbert24/Classical/FirstOrder/Syntax/Substitution.lean) | Renaming, simultaneous substitution and opening | Prove identity, composition and compatibility with duality. |
-| [Occurrence](../../../Hilbert24/Classical/FirstOrder/Syntax/Occurrence.lean) | A sequent slot, formula path and, where needed, a term argument path | Identify the owner of a bound occurrence and preserve distinct formula positions under substitution. |
+| [Signature](../../../Logics/Classical/FirstOrder/Syntax/Signature.lean) | Families of function and predicate symbols indexed by arity | Distinguish a nullary function, a nullary predicate and a logical constant. |
+| [Term](../../../Logics/Classical/FirstOrder/Syntax/Term.lean) | Free parameters, bound variables in a context of length $n$, applications with the required number of arguments | Weaken a term under a binder without capturing a parameter. |
+| [Formula](../../../Logics/Classical/FirstOrder/Syntax/Formula.lean) | Literals with polarity, $\top,\bot,\land,\lor,\forall,\exists$ in negation normal form | Define duality and prove that dualizing twice returns the original formula. |
+| [Substitution](../../../Logics/Classical/FirstOrder/Syntax/Substitution.lean) | Renaming, simultaneous substitution and opening | Prove identity, composition and compatibility with duality. |
+| [Occurrence](../../../Logics/Classical/FirstOrder/Syntax/Occurrence.lean) | A sequent slot, formula path and, where needed, a term argument path | Identify the owner of a bound occurrence and preserve distinct formula positions under substitution. |
 
 **Representation choice to test.** Try bound indices with separate names for free parameters. Compare this with the corresponding Mathlib representations on the same examples. Prefer an existing type if the required translations preserve occurrence positions and keep substitution proofs manageable. If a separate syntax is justified, state and verify its relation to the semantic language.
 

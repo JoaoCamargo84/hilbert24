@@ -67,7 +67,7 @@ def exact_path(path):
 
 def main():
     paths = set(ROOT.glob("*.md"))
-    for folder in ("articles", "docs", "Hilbert24", "scripts"):
+    for folder in ("articles", "docs", "Logics", "compat", "verification", "scripts"):
         paths.update((ROOT / folder).rglob("*.md"))
     documents = {p: list(visible_lines(p)) for p in sorted(paths)}
     headings = {p: anchors(lines) for p, lines in documents.items()}

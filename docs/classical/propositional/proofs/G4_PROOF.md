@@ -1,7 +1,7 @@
 # Permutations generate exactly the expansion nets
 
-Proof on paper for LK\* without ⊤ and ⊥: two derivations of a sequent have isomorphic expansion nets iff the 24 permutation families connect them. The Lean proof follows it: [LKStarPerm.lean](../../../../ProofsWithoutSyntax/LKStarPerm.lean) contains soundness and
-[LKStarCanon.lean](../../../../ProofsWithoutSyntax/LKStarCanon.lean) completeness. Comments in the Lean sources cite the facts (A)–(F) below. For the statements in Lean see [local-moves.md](../local-moves.md#2-permutations).
+Proof on paper for LK\* without ⊤ and ⊥: two derivations of a sequent have isomorphic expansion nets iff the 24 permutation families connect them. The Lean proof follows it: [LKStarPerm.lean](../../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarPerm.lean) contains soundness and
+[LKStarCanon.lean](../../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarCanon.lean) completeness. Comments in the Lean sources cite the facts (A)–(F) below. For the statements in Lean see [local-moves.md](../local-moves.md#2-permutations).
 
 ## Setting
 

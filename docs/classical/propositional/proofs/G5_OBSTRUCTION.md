@@ -334,7 +334,7 @@ The four outer weakenings are the entire source frame. Drop the hole and
 take `π^Y_4` as a closed target. This satisfies (S1)–(S3) in the direction
 from the collected proof to the original. Reading that edge backwards
 loses `Clq`. Lean checks the endpoints, the step and the invariant in
-[`TowerFour.counterexample`](../../../../ProofsWithoutSyntax/LKStarNFour.lean).
+[`TowerFour.counterexample`](../../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarNFour.lean).
 This particular closed target exceeds the scheme bound.
 
 **Theorem N_DE.** Let `𝓜` be any finite set of sound ordinary move schemes on LK\*W^DE.

@@ -119,7 +119,7 @@ There are two different minima. The first row below minimizes the size bound ove
 * **Proposed lower bounds of 6, 5, 7 and 6 in table order (on paper).** A linear scheme changes the number of rules of each kind by a fixed vector. The vectors that occur between equal proofs have rank 6 with Mix and 5 without, and one more scheme is needed with ⊤ and ⊥. The vector
   counts ∧, axioms, Mix, marks, weakenings, contractions and the three kinds of ∨. Two relations always hold, Δax = Δ∧ + ΔMix and 2Δax + ΔW − ΔC − Δ∧ − Δ∨₂ = 0, where ∨₂ is the ∨-rule that uses both disjuncts.
   This also shows that schemes cannot always be merged into one.
-* **Upper bounds.** The bounds 21, 21, 22, 22 already hold at s₀ and hence for every larger s. The same witnesses attain the least size bound and the minimum within each fixed family. See `Syn.trim_admissible`, `Syn.tiny_admissible` in [the unit-free proof](ProofsWithoutSyntax/LKStarG13SizeLeast.lean), and `trimT_admissible`, `tinyT_admissible` in [the proof with constants](ProofsWithoutSyntax/LKStarG13UnitSize.lean).
+* **Upper bounds.** The bounds 21, 21, 22, 22 already hold at s₀ and hence for every larger s. The same witnesses attain the least size bound and the minimum within each fixed family. See `Syn.trim_admissible`, `Syn.tiny_admissible` in [the unit-free proof](Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarG13SizeLeast.lean), and `trimT_admissible`, `tinyT_admissible` in [the proof with constants](Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarG13UnitSize.lean).
 * **First steps.** Prove the lower bounds in Lean. Then decide whether six linear schemes suffice with Mix. The candidates merge all schemes whose vectors are linearly dependent.
 * **What fails.** One could look for sequents with only two proofs of a class and count one scheme for each. There are none, since a contraction with a weakened copy can be inserted at every leaf. Every class is infinite.
 
@@ -181,4 +181,14 @@ The [intuitionistic outline](docs/intuitionistic/README.md) begins with the prop
 
 ## Comparisons between logics
 
-Does embedding propositional letters as nullary predicates preserve and reflect proof identity? In particular, can a chain of first-order transformations outside the fragment identify two previously distinct propositional classes? Compare minimum costs only after specifying a simulation of each charged rule. See the [comparison criteria](Hilbert24/Comparisons/README.md).
+### The nullary fragment
+
+Does embedding propositional letters as nullary predicates preserve and reflect proof identity? In particular, can a chain of first-order transformations outside the fragment identify two previously distinct propositional classes? Compare minimum costs only after specifying a simulation of each charged rule. See the [comparison criteria](Logics/Comparisons/README.md).
+
+### Further comparisons suggested by the literature
+
+These are project investigations. The [logic directory](docs/logics.md) points to the source results to review before making any novelty claim.
+
+- **Witnesses.** Which parts of the [MLL1](Logics/Linear/MLL1/README.md) and [ALL1](Logics/Linear/ALL1/README.md) comparisons survive in a classical translation that also permits contraction and weakening?
+- **Structural rules.** For the [implication–negation comparison](docs/substructural/README.md), when can a path between two classical representatives be chosen entirely within the more restrictive calculus?
+- **Modalities.** For a fixed pair of systems in the [S4 table](docs/modal/README.md), which identifications of derivations survive the change of modal rules? Compare only after specifying the maps on both derivations and proof objects.

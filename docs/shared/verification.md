@@ -15,8 +15,8 @@ lake env lean scripts/shared/audit_imports.lean
 The [import audit](../../scripts/shared/audit_imports.lean) checks representative names through `import Hilbert24`. For a narrower build use one of the following commands.
 
 ```sh
-lake build Hilbert24.Classical.Propositional
-lake build Hilbert24.Classical.FirstOrder
+lake build Logics.Classical.Propositional
+lake build Logics.Classical.FirstOrder
 lake build ProofsWithoutSyntax
 ```
 
@@ -31,6 +31,16 @@ python -B -m unittest discover scripts
 ```
 
 The [documentation checker](../../scripts/check_docs.py) verifies links, headings, table widths and reachability from the main guides. The [layout checker](../../scripts/shared/check_layout.py) checks the direct project imports of new modules, including independence of the first-order branch. The Lean build checks the modules themselves. The Python tests include comparisons with generated Lean text.
+
+## Reference theorems and independent replay
+
+The [verification record](../../verification/README.md) gives the exact scope and commands for each check. To check the written signatures and fail on an unapproved axiom, run the following command on any supported platform.
+
+```sh
+python -B verification/audit.py
+```
+
+On Linux with Bubblewrap, `lake check` replays the default targets. For a comparison across revisions, export the challenge from a reviewed checkout and supply that file and its configuration to `lake comparator` in the candidate checkout. The [workflow](../../.github/workflows/verify.yml) does this for pull requests. Keep the reference outside the candidate checkout.
 
 ## Classical propositional results
 

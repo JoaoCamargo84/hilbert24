@@ -175,7 +175,7 @@ For every s ≥ 2 a single exchange joins two proofs of Σ with the same combina
 - In unit-free full LK with Mix, `G12.Near` bounds the number of address digits prefixed to a rule address on the left. The bound covers addresses in side conditions as well as those reached by substitutions. No finite family satisfying this restriction is complete (`G12.c4`).
 - In `Syn.Schema.Near` a schema has no `above` condition. The variable of every address in a clause must occur at a rule or an explicit occurrence of the left frame. No finite family satisfying these requirements presents equality in any of the four settings (`Syn.near_incomplete`, `U.G13.RawDown.near_incomplete`). In the eight-member family, precisely the two exchanges fail this condition (`Syn.exch_not_near`, `Syn.others_near`).
 
-See [the semantic test](../../../ProofsWithoutSyntax/LKStarG12Statements.lean) and [the syntactic test](../../../ProofsWithoutSyntax/LKStarG13Near.lean). In each proof a sufficiently deep clique in the hole can only be moved as a whole.
+See [the semantic test](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarG12Statements.lean) and [the syntactic test](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarG13Near.lean). In each proof a sufficiently deep clique in the hole can only be moved as a whole.
 
 ## 6. Which schemes are needed
 
@@ -249,7 +249,7 @@ how ∧ is read (`Weak.Full.Val.ev`).
 
 ## 8. Modules
 
-All files are in [ProofsWithoutSyntax](../../../ProofsWithoutSyntax/).
+All files are in [ProofsWithoutSyntax](../../../Logics/Classical/Propositional/ProofsWithoutSyntax/).
 
 | Files | Content |
 |---|---|

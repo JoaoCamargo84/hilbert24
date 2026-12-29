@@ -8,7 +8,7 @@ See also [the last-rule proof](G4_PROOF.md) and
 
 ## What Lean checks
 
-[ProofsWithoutSyntax/LKStar.lean](../../../../ProofsWithoutSyntax/LKStar.lean) is part of the default
+[Logics/Classical/Propositional/ProofsWithoutSyntax/LKStar.lean](../../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStar.lean) is part of the default
 build. All names below are in `PWS.LKStar`. The reference is McKinley's
 [Canonical proof nets for classical logic](https://arxiv.org/abs/1203.4084v1), Figs. 1 and 8 and §5.1.
 
@@ -23,7 +23,7 @@ build. All names below are in `PWS.LKStar`. The reference is McKinley's
   and the left/right path in that root. At `∧` only the two principal occurrences
   contribute new cross edges. No edge crosses roots. Its stored orientation is
   fixed by the two paths. `CPIso` acts by renaming wires. The theorem
-  [`cpDataIso_iff_cpIso`](../../../../ProofsWithoutSyntax/LKStarAnnals.lean) proves this is
+  [`cpDataIso_iff_cpIso`](../../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarAnnals.lean) proves this is
   exactly isomorphism of the Annals data on the image of `I`.
 - `EN` builds a typed forest. A literal has a nonempty multiset of wires, a conjunction
   a nonempty multiset of pairs of trees. A disjunction has a left, right or two-sided
@@ -44,7 +44,7 @@ build. All names below are in `PWS.LKStar`. The reference is McKinley's
 
 ## Isomorphism in the sense of Annals Definition 4.1
 
-[LKStarAnnals.lean](../../../../ProofsWithoutSyntax/LKStarAnnals.lean) proves
+[LKStarAnnals.lean](../../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarAnnals.lean) proves
 
 ```lean
 theorem cpDataIso_iff_cpIso (p q : Deriv Γ) :
@@ -89,7 +89,7 @@ Forgetting its proof fields gives `toData` by reflexivity. The theorem
 
 ## Witness recovery and injectivity
 
-[LKStarRecovery.lean](../../../../ProofsWithoutSyntax/LKStarRecovery.lean) proves the equivalence
+[LKStarRecovery.lean](../../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarRecovery.lean) proves the equivalence
 in `PWS.LKStar.cpIso_iff_netIso`. Its main step is to identify the witnesses
 of a contracted conjunction even when several tokens map to the same leaf.
 

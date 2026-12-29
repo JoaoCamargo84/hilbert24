@@ -18,9 +18,9 @@ on the **subtype** of derivations satisfying the stated restriction and proving 
 This fixes every intermediate sequent, including its addresses. In particular the closure
 is taken after restricting the vertices. A reversed edge has the very same endpoints.
 
-* In LK\*, use [Perm.Step](../../../../ProofsWithoutSyntax/LKStarPerm.lean), the 24 permutation families, on
+* In LK\*, use [Perm.Step](../../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarPerm.lean), the 24 permutation families, on
   derivations with exactly `k` occurrences of Mix. Write `StarPath Γ k`.
-* In LK\*W, use [Weak.Move](../../../../ProofsWithoutSyntax/LKStarWCanon.lean) on derivations with at
+* In LK\*W, use [Weak.Move](../../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarWCanon.lean) on derivations with at
   most `k` occurrences of Mix. Write `WeakPath Γ k`. Its generators are a rotation and
   replacing a good subproof by its garbage collection, under any proof context. The latter
   is a whole-subproof equation. The path has no marks or empty proofs.
@@ -32,7 +32,7 @@ is taken after restricting the vertices. A reversed edge has the very same endpo
 
 CP isomorphism always fixes the target. In LK\* this is `Perm.CPIso` on the addressed
 drawings, or Hughes's data for the original list derivations. In LK\*W it is `Weak.HubIso`,
-equivalently isomorphism of the [Annals data](../../../../ProofsWithoutSyntax/LKStarWAnnals.lean)
+equivalently isomorphism of the [Annals data](../../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarWAnnals.lean)
 over the graph of the **entire** `Γ`, even when excision removes roots.
 
 For example, take `d ∧ d` at `[0]` and two occurrences of `d̄` at `[1]` and `[2]`.
@@ -43,7 +43,7 @@ as required by the fixed target.
 
 ## 2. LK\* preserves the number of Mix rules
 
-**[Theorem 1](../../../../ProofsWithoutSyntax/LKStarMixFree.lean#L126).** For proofs `t,u` of `Γ` with `m(t) = k`,
+**[Theorem 1](../../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarMixFree.lean#L126).** For proofs `t,u` of `Γ` with `m(t) = k`,
 
 ```
 CP(t) ≅ CP(u)  ↔  EN(t) ≅ EN(u)  ↔  StarPath Γ k t u.
@@ -57,7 +57,7 @@ includes contraction associativity and exchange by the readdressing observation.
 context, the same count is added to either side. Thus each step preserves `m` in both
 directions. It also preserves `Proves · Γ` by `Step.proves_iff`. Lift any equivalence
 chain starting at `t` to the subtype, using these two invariants at a reversal or a join.
-Forgetting the subtype gives the converse. Apply [completeness](../../../../ProofsWithoutSyntax/LKStarCanon.lean).
+Forgetting the subtype gives the converse. Apply [completeness](../../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarCanon.lean).
 For a list derivation, induction on `Perm.toPT` with arbitrary root addresses shows that
 erasure preserves the count. The Annals statement follows from `Perm.annalsIso_iff_permEq`.
 
@@ -66,11 +66,11 @@ the path it produces, so there is no need to repeat the induction on last rules.
 
 ## 3. LK\*W and the number of Mix rules needed by collection
 
-Put `r(p) = m(core p)`, where `core` is [excision at the empty forced set](../../../../ProofsWithoutSyntax/LKStarWPadding.lean).
+Put `r(p) = m(core p)`, where `core` is [excision at the empty forced set](../../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarWPadding.lean).
 It is a nonempty LK\* proof. Its conclusion can be smaller than `Γ`.
 Padding adds only weakenings, so `m(gc p) = r(p)`.
 
-**[Theorem 2](../../../../ProofsWithoutSyntax/LKStarWMixFree.lean#L88).** For LK\*W proofs `p,q` of `Γ`,
+**[Theorem 2](../../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarWMixFree.lean#L88).** For LK\*W proofs `p,q` of `Γ`,
 
 ```
 CP(p) ≅ CP(q)  ↔  PermEq (core p) (core q).
@@ -124,7 +124,7 @@ P  = ∧_x(W[a]_{0::x} D, W[a]_{1::x} E)
 Q  = ∧_x(W[a]_{0::x} E, W[a]_{1::x} D)
 ```
 
-**[Theorem 3](../../../../ProofsWithoutSyntax/LKStarWMixFree.lean#L607).** These are Mix-free proofs of `Γ₀` with isomorphic Annals data.
+**[Theorem 3](../../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarWMixFree.lean#L607).** These are Mix-free proofs of `Γ₀` with isomorphic Annals data.
 There is a path with at most one Mix per proof and no path with zero. Any pair with
 the same failure has at least five nodes in **each** endpoint.
 
@@ -160,7 +160,7 @@ every Mix-free path from `P` keeps the word `[d,e]`.
    side words. Starting with two axioms, induction therefore keeps exactly the original
    two-letter word throughout. The word of `Q` is `[e,d]`.
 
-**[Minimality](../../../../ProofsWithoutSyntax/LKStarWMixFree.lean#L236).** In any good Mix-free input, even with an arbitrary forced set, every
+**[Minimality](../../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarWMixFree.lean#L236).** In any good Mix-free input, even with an arbitrary forced set, every
 Mix in the pruning result comes from joining two nonempty surviving premises of a
 conjunction. Unary rebuilding, readdressing and retaining a live conjunction create no
 Mix. Consider the node creating one such join.
@@ -187,8 +187,8 @@ pair. A separate argument is needed for arbitrary finite schemes.
 
 For an obstruction that applies to entire families of schemes see
 [finite families](../finite-families.md). The Lean files are
-[LKStarMixFree.lean](../../../../ProofsWithoutSyntax/LKStarMixFree.lean)
-and [LKStarWMixFree.lean](../../../../ProofsWithoutSyntax/LKStarWMixFree.lean).
+[LKStarMixFree.lean](../../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarMixFree.lean)
+and [LKStarWMixFree.lean](../../../../Logics/Classical/Propositional/ProofsWithoutSyntax/LKStarWMixFree.lean).
 The example and its size bound are `Obstruction.five_node_pair` and
 `obstruction_size`. The independent checks are in
 [check_mixfree.py](../../../../scripts/classical_propositional/check_mixfree.py).
