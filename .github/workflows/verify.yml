@@ -23,22 +23,41 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Check documentation and import boundaries
         run: |
           python3 -B scripts/check_docs.py
           python3 -B scripts/shared/check_layout.py
-      - name: Install Bubblewrap
-        run: sudo apt-get update && sudo apt-get install -y bubblewrap
+      - name: Free runner disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+      - name: Install and configure Bubblewrap
+        run: |
+          sudo apt-get update && sudo apt-get install -y bubblewrap
+          if ! bwrap --ro-bind / / --dev /dev --proc /proc --unshare-all --die-with-parent --new-session -- true 2>/dev/null; then
+            bwrap_bin="$(command -v bwrap)"
+            if command -v apparmor_parser >/dev/null 2>&1 && [ -d /etc/apparmor.d ]; then
+              printf 'abi <abi/4.0>,\ninclude <tunables/global>\n\nprofile bwrap %s flags=(unconfined) {\n  userns,\n}\n' "$bwrap_bin" \
+                | sudo tee /etc/apparmor.d/bwrap >/dev/null
+              if ! sudo apparmor_parser -r /etc/apparmor.d/bwrap; then
+                sudo rm -f /etc/apparmor.d/bwrap
+              fi
+            fi
+          fi
+          if ! bwrap --ro-bind / / --dev /dev --proc /proc --unshare-all --die-with-parent --new-session -- true 2>/dev/null; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+          bwrap --ro-bind / / --dev /dev --proc /proc --unshare-all --die-with-parent --new-session -- true
       - uses: leanprover/lean-action@v1
         with:
           auto-config: false
+          build: true
           use-mathlib-cache: true
-      - name: Build and audit the public declarations
+      - name: Audit the public declarations
         run: |
-          lake build
+          rm -rf "$HOME/.cache/mathlib"
           lake env lean scripts/shared/audit_imports.lean
           python3 -B verification/audit.py
       - name: Replay the default targets
@@ -54,12 +73,30 @@ jobs:
     timeout-minutes: 350
     steps:
       - name: Check out the reviewed reference
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.base.sha || inputs.reference }}
           persist-credentials: false
-      - name: Install Bubblewrap
-        run: sudo apt-get update && sudo apt-get install -y bubblewrap
+      - name: Free runner disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+      - name: Install and configure Bubblewrap
+        run: |
+          sudo apt-get update && sudo apt-get install -y bubblewrap
+          if ! bwrap --ro-bind / / --dev /dev --proc /proc --unshare-all --die-with-parent --new-session -- true 2>/dev/null; then
+            bwrap_bin="$(command -v bwrap)"
+            if command -v apparmor_parser >/dev/null 2>&1 && [ -d /etc/apparmor.d ]; then
+              printf 'abi <abi/4.0>,\ninclude <tunables/global>\n\nprofile bwrap %s flags=(unconfined) {\n  userns,\n}\n' "$bwrap_bin" \
+                | sudo tee /etc/apparmor.d/bwrap >/dev/null
+              if ! sudo apparmor_parser -r /etc/apparmor.d/bwrap; then
+                sudo rm -f /etc/apparmor.d/bwrap
+              fi
+            fi
+          fi
+          if ! bwrap --ro-bind / / --dev /dev --proc /proc --unshare-all --die-with-parent --new-session -- true 2>/dev/null; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+          bwrap --ro-bind / / --dev /dev --proc /proc --unshare-all --die-with-parent --new-session -- true
       - uses: leanprover/lean-action@v1
         with:
           auto-config: false
@@ -69,15 +106,16 @@ jobs:
         run: |
           git rev-parse HEAD
           python3 -B verification/audit.py --export "$RUNNER_TEMP/reference.ndjson"
+          rm -rf "$HOME/.cache/mathlib"
       - name: Check out the proposed revision separately
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: candidate
           persist-credentials: false
       - name: Reuse dependencies when the manifests agree
         run: |
           if cmp -s lake-manifest.json candidate/lake-manifest.json; then
-            mkdir candidate/.lake
+            mkdir -p candidate/.lake
             mv .lake/packages candidate/.lake/packages
           fi
       - name: Compare using the reference toolchain and configuration
