@@ -1,0 +1,218 @@
+\section{Cut elimination}
+\label{sec:cut}
+
+So far all proofs were cut-free. We now add the rule
+\[
+\rul{\mathsf{cut}}{\Gamma,\ A\qquad\Delta,\ \nt A}{\Gamma,\ \Delta}
+\]
+and ask what cut elimination does to combinatorial proofs. It is well known that cut elimination in classical logic can
+give different results from the same proof~\cite{GirardLafontTaylor}. We therefore associate
+to each cut a \emph{set} of results, taken up to isomorphism over its
+conclusion. Three choices must be distinguished. We can choose a
+reduction at a single cut, schedule the cuts of a fixed derivation,
+or change the derivation by rebracketing cuts. The first and third
+choices can change the result. The second preserves the whole set.
+Except where stated otherwise, the inputs in this section pass the
+join test.
+
+\subsection{One cut}
+
+Let $X$ be a combinatorial proof of $\Gamma,A$ and $Y$ one of $\Delta,\nt A$. We calculate with $X$ and $Y$ directly.
+
+\paragraph{Literal cut formulas.} Let $A$ be a literal. If no vertex of $X$ lies over $A$, then $X$ is a result, where
+the formulas of $\Delta$ are unused, and similarly for $Y$. Otherwise there are two results, which may be isomorphic. For the first one, take every
+link of $X$ that ends over $A$, and replace it by a copy of $Y$. The vertices of this copy over $\nt A$ take the place of the other
+end of the link and get its edges. The second result arises in the same way with the roles of $X$ and $Y$ exchanged. So each result
+copies one of the two inputs.
+
+\paragraph{Compound cut formulas.} Let $A=B\wedge C$. If no vertex of $X$ lies over $A$, or no vertex of $Y$ over $\nt A$, we
+proceed as before. Otherwise the vertices of $X$ over $B\wedge C$ form components, by the join test. Each component comes from one
+$\wedge$-rule. One component at a time is separated from the rest. Its two halves are cut against the two parts of
+$\nt B\vee\nt C$ in $Y$, in either order, and the copies of the context that arise are merged.
+This leads to cuts on the smaller formulas $B$ and $C$. The rules on individual expansion labels are given in
+\cref{app:rectangle}, together with the tests used in
+\cref{sec:comparison}. They have the following properties.
+
+\begin{theorem}
+\label{thm:onecut}
+Let $X$ and $Y$ pass the join test.
+\begin{enumerate}[label=(\alph*)]
+\item The calculation has at least one result.
+\item Every result is a combinatorial proof of $\Gamma,\Delta$ that passes the join test.
+\item Replacing the two inputs by isomorphic copies preserves the
+  set of result classes over $\Gamma,\Delta$.
+\end{enumerate}
+If $A$ is a compound formula, the calculation has a result only if both inputs pass the join test. For literals no test is needed.
+\end{theorem}
+
+On sequent proofs we use the corresponding Gentzen reductions.
+Between reductions, the cut-free subproofs above the cut may be
+changed by the equations of \cref{sec:kernel}. A reduction is \emph{complete} if the given cut and all cuts that arise from
+it have disappeared.
+
+\begin{theorem}
+\label{thm:gentzen}
+Let $\pi$ and $\rho$ be cut-free proofs of $\Gamma,A$ and $\Delta,\nt A$ in $\LK$, and let $Z$ be a combinatorial proof of
+$\Gamma,\Delta$. The following are equivalent.
+\begin{enumerate}[label=(\alph*)]
+\item $Z$ is a result of the calculation from $\cp(\pi)$ and $\cp(\rho)$.
+\item A complete reduction of the cut between $\pi$ and $\rho$ ends in a proof $\sigma$ with $\cp(\sigma)\cong_{\Gamma,\Delta} Z$.
+\end{enumerate}
+\end{theorem}
+
+So both sides give the same relation between classes of proofs, under the bijection of \cref{thm:unified}. No result
+is missed on either side.
+
+\subsection{One cut with two results}
+
+\begin{theorem}
+\label{thm:two}
+Let $\pi$ be the proof of $\nt p\wedge\nt p,\ p$ that consists of two axioms, an $\wedge$-rule and a contraction of $p$. Let $\rho$ be the
+corresponding proof of $p\wedge p,\ \nt p$. The cut between them on $p$ has two results that are not isomorphic. Both have
+eight vertices, and both come from proofs in $\LKs$ without $\Mix$.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\formularow{0}{0/\nt p, .75/\wedge, 1.5/\nt p, 1.9/{,}, 3/p, 3.75/\wedge, 4.5/p}
+\node[t1] (a1) at (0,.8) {1}; \node[t2] (a2) at (0,1.65) {2};
+\node[t3] (a3) at (1.5,.8) {3}; \node[t4] (a4) at (1.5,1.65) {4};
+\node[t1] (b1) at (3,.8) {1}; \node[t3] (b3) at (3,1.65) {3};
+\node[t2] (b2) at (4.5,.8) {2}; \node[t4] (b4) at (4.5,1.65) {4};
+\foreach \i in {a1,a2} \foreach \j in {a3,a4} \draw[ed] (\i) -- (\j);
+\draw[ed] (b1) -- (b2); \draw[ed] (b3) -- (b4);
+\end{scope}
+\begin{scope}[xshift=7.2cm]
+\formularow{0}{0/\nt p, .75/\wedge, 1.5/\nt p, 1.9/{,}, 3/p, 3.75/\wedge, 4.5/p}
+\node[t1] (a1) at (0,.8) {1}; \node[t3] (a3) at (0,1.65) {3};
+\node[t2] (a2) at (1.5,.8) {2}; \node[t4] (a4) at (1.5,1.65) {4};
+\node[t1] (b1) at (3,.8) {1}; \node[t2] (b2) at (3,1.65) {2};
+\node[t3] (b3) at (4.5,.8) {3}; \node[t4] (b4) at (4.5,1.65) {4};
+\foreach \i in {b1,b2} \foreach \j in {b3,b4} \draw[ed] (\i) -- (\j);
+\draw[ed] (a1) -- (a2); \draw[ed] (a3) -- (a4);
+\end{scope}
+\end{tikzpicture}
+\caption{The two results of the cut in \cref{thm:two}.}
+\label{fig:two}
+\end{figure}
+
+\Cref{fig:two} shows the results. In the left one $\rho$ was copied, once for each of the two contracted copies of $p$ in $\pi$. In
+the right one $\pi$ was copied. Count the edges over $\nt p\wedge\nt p$.
+There are four on the left and two on the right. An isomorphism over the
+fixed conclusion must preserve this count, even though the total
+numbers of edges and vertices agree.
+
+One might try to remove the choice by copying both sides at once.
+This would give four edges over $\nt p\wedge\nt p$ and four edges over $p\wedge p$. But then the links $1$ and $4$ (numbered as on the left) induce a perfect matching, so the
+graph is not nicely coloured and is not a combinatorial proof.
+
+\subsection{Several cuts}
+
+Now let $D$ be a derivation in $\LK$ that contains cuts at arbitrary places, above and below other rules. We eliminate the
+cuts one after another, each one completely. A cut can be reduced as soon as there is no other cut above it. A \emph{schedule} is an
+order of the cuts that respects this condition.
+
+\begin{theorem}
+\label{thm:derivations}
+Let $D$ be a derivation of $\Gamma$ in $\LK$, possibly with cuts.
+\begin{enumerate}[label=(\alph*)]
+\item Along every schedule the reductions lead to a cut-free proof of $\Gamma$.
+\item The set of classes of cut-free proofs that can be reached does not depend on the schedule. We denote the set of their combinatorial
+  proofs by $\mathrm{Res}(D)$.
+\item $\mathrm{Res}(D)$ can be calculated on graphs by recursion on the rules of $D$, with the calculation for one cut at each cut.
+\item If $D$ is cut-free, then $\mathrm{Res}(D)$ contains only $\cp(D)$, up to isomorphism.
+\end{enumerate}
+\end{theorem}
+
+A schedule can exchange cuts in independent branches. It cannot
+reverse a dependency between two cuts. The next example changes that
+dependency by changing the derivation itself.
+
+\begin{theorem}
+\label{thm:order}
+Consider the proofs
+\begin{align*}
+L&\ \text{ of }\ \nt p,\,\nt p,\,p && \text{two axioms, }\Mix\text{, contraction of }p,\\
+M&\ \text{ of }\ \nt p,\,p,\,a,\,\nt a && \text{two axioms and }\Mix,\\
+R&\ \text{ of }\ \nt p,\,p,\,b,\,\nt b && \text{two axioms and }\Mix.
+\end{align*}
+Cut the $p$ of $L$ against the $\nt p$ of $M$, and the $p$ of $M$ against the $\nt p$ of $R$. If the
+cut between $L$ and $M$ is made first, there are four results up to isomorphism. If the cut between $M$ and $R$ is made first, there are two, and they are among the four.
+\end{theorem}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Bracketing & Results & (number of links on $a$, number of links on $b$)\\
+\midrule
+$(L\cdot M)\cdot R$ & 4 & $(1,1),\ (1,2),\ (2,1),\ (2,2)$\\
+$L\cdot (M\cdot R)$ & 2 & $(1,1),\ (2,2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The reason is easy to see. In the first bracketing, the cut with $L$ gives one or two links on $a$, depending on which side is
+copied. Later the cut with $R$ gives one or two links on $b$, independently of that. In the second bracketing the links on $a$ and $b$ already belong to one
+proof when the cut with $L$ is reduced, so they are copied together. Hence cut is not associative as an operation on
+combinatorial proofs, and one cannot identify the two derivations if one wants to keep the set of results.
+
+Which rearrangements of a derivation with cuts keep the set of results? A weakening, a contraction or an $\vee$-rule on a side formula can be moved
+from a premise of a cut to below the cut.
+
+\begin{theorem}
+\label{thm:laws}
+Consider derivations in $\LK$ with cuts.
+\begin{enumerate}[label=(\alph*)]
+\item Moving a weakening, a contraction or an application of $\vee$ that acts on side formulas from a premise of a cut to below the cut does not change the set of results.
+\item Moving a $\Mix$ rule or an $\wedge$-rule from a premise of a cut to below the cut can change the set of results. There are examples in which the
+  two derivations have no common result.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Termination}
+
+\begin{theorem}
+\label{thm:termination}
+Consider derivations in $\LK$ with cuts.
+\begin{enumerate}[label=(\alph*)]
+\item Every sequence of complete reductions terminates. If no further cut can be reduced, the derivation is cut-free.
+\item Consider single steps of the calculation on graphs instead of complete reductions. A finite sequence of steps that cannot be continued follows a schedule and ends in
+  an element of $\mathrm{Res}(D)$.
+\item There are derivations with infinite sequences of single steps.
+\end{enumerate}
+\end{theorem}
+
+So the calculation is normalizing if each cut is completed before the next one is begun. Single steps are only weakly normalizing.
+
+\subsection{Which calculi are closed under cut elimination?}
+
+\begin{theorem}
+\label{thm:closed}
+Let both inputs of a cut belong to one of the following calculi.
+\begin{enumerate}[label=(\alph*)]
+\item For $\LK$, for $\LKw$, and for $\LKs$ without the rules $\vee_0$ and $\vee_1$, all results belong to the same calculus. For the last calculus this also
+  holds without $\Mix$.
+\item For $\LKs$, there are inputs with a result outside $\LKs$.
+\item For $\LK$ and for $\LKw$ without $\Mix$, there are inputs with a result that needs $\Mix$.
+\end{enumerate}
+\end{theorem}
+
+For (b), cut $\nt p\vee\nt q,p$ (one axiom and $\vee_0$)
+against $p\wedge q,\nt p,\nt q$ (two axioms and $\wedge$).
+Only the link on $p$ survives. The unused $\nt q$ excludes $\LKs$.
+For (c), the cut can remove the only conjunction, leaving several
+links and thus requiring $\Mix$ by \cref{thm:image}(d).
+
+\begin{remark}[Constants]
+Existence, agreement with sequent reduction, schedule independence,
+the bracketing example and the termination results extend to $\LK$
+and $\LKw$ with constants. In $\LKw$ without contraction on $\top$,
+a cut may require merging truth vertices within one part of the test
+in \cref{sec:constants}. Cutting against a literal identity preserves
+the graph. The identity $\top,\bot$ behaves differently. Mix a truth
+axiom with a literal axiom and cut its $\top$ against the $\bot$
+of this identity. The literal link disappears.
+\end{remark}

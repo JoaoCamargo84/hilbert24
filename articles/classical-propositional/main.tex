@@ -1,0 +1,185 @@
+% When do two classical sequent proofs have the same combinatorial proof?
+%
+% Build:  latexmk -pdf main.tex      (pdflatex + bibtex)
+%
+% Every theorem, lemma, proposition and corollary is proved in the Lean 4
+% development of this repository. Appendix B gives the declaration for each one.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs,longtable,array,tabularx}
+% Give split longtable pages stretchable space without infinite shrink.
+\AddToHook{env/longtable/begin}{\let\vss\vfil}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,calc}
+\usepackage{bussproofs}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\usepackage{verbatim}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\hypersetup{pdftitle={When do two classical sequent proofs have the same combinatorial proof?},
+  pdfauthor={João Camargo},
+  pdfsubject={Proof identity and cut elimination in classical propositional logic}}
+
+% ---------------------------------------------------------------- Lean code
+\newenvironment{leancode}%
+  {\par\addvspace{4pt}\small\verbatim}%
+  {\endverbatim\addvspace{4pt}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\land}}
+\DeclareUnicodeCharacter{00AC}{\ensuremath{\lnot}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
+
+% ---------------------------------------------------------------- theorems
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% All statements share one counter. This tells cleveref their kinds.
+\AddToHook{env/lemma/begin}{\crefalias{theorem}{lemma}}
+\AddToHook{env/proposition/begin}{\crefalias{theorem}{proposition}}
+\AddToHook{env/corollary/begin}{\crefalias{theorem}{corollary}}
+\AddToHook{env/definition/begin}{\crefalias{theorem}{definition}}
+\AddToHook{env/example/begin}{\crefalias{theorem}{example}}
+\AddToHook{env/remark/begin}{\crefalias{theorem}{remark}}
+
+% ---------------------------------------------------------------- notation
+\newcommand{\nt}[1]{\overline{#1}}                 % negation
+\newcommand{\sq}{\vdash}
+\newcommand{\cp}{\mathrm{cp}}                      % combinatorial proof of a sequent proof
+\newcommand{\dr}{\mathrm{D}}                       % drawing of a sequent proof
+\newcommand{\gc}{\mathrm{gc}}                      % garbage collection
+\newcommand{\Gr}{\mathrm{G}}                       % graph of a formula or sequent
+\newcommand{\LKs}{\mathsf{LK}^{*}}                 % McKinley's calculus
+\newcommand{\LKw}{\mathsf{LK}^{*}_{\mathsf W}}     % LK* with weakening
+\newcommand{\LK}{\mathsf{LK}}
+\newcommand{\Mix}{\mathsf{Mix}}
+\newcommand{\Wk}{\mathsf{W}}
+\newcommand{\Ct}{\mathsf{C}}
+\newcommand{\ax}{\mathsf{ax}}
+\newcommand{\Gthree}{\mathsf{G3p}}
+\newcommand{\emp}{\varepsilon}                     % the empty proof
+\newcommand{\mk}{\dagger}                          % the mark
+\newcommand{\iso}{\cong_{\Gamma}}
+\newcommand{\Joins}{J}
+\newcommand{\size}[1]{\lvert #1\rvert}
+% Lean names; a line may only break after a dot or an underscore
+\newcommand{\leanname}[1]{{\def\UrlBreaks{\do\.\do\_}\path{#1}}}
+\newcommand{\lean}[1]{{\small\leanname{#1}}}
+\newcommand{\yes}{yes}
+\newcommand{\no}{no}
+
+% rules in running tables
+\newcommand{\rul}[3]{\dfrac{#2}{#3}\;{\scriptstyle #1}}
+
+% ---------------------------------------------------------------- drawings
+% A combinatorial proof is drawn above its sequent. Circles are vertices,
+% two circles with the same number are a link, lines are edges.
+\definecolor{ka}{HTML}{CFE2F3}
+\definecolor{kb}{HTML}{FCE5CD}
+\definecolor{kc}{HTML}{D9EAD3}
+\definecolor{kd}{HTML}{EAD1DC}
+\definecolor{ke}{HTML}{FFF2CC}
+\tikzset{
+  tok/.style={circle,draw,inner sep=0pt,minimum size=4.1mm,font=\scriptsize,line width=.5pt},
+  t1/.style={tok,fill=ka}, t2/.style={tok,fill=kb}, t3/.style={tok,fill=kc},
+  t4/.style={tok,fill=kd}, t5/.style={tok,fill=ke}, dead/.style={tok,fill=white,dashed},
+  ed/.style={line width=.9pt},
+  lf/.style={anchor=base,inner sep=0pt,outer sep=0pt}
+}
+% \formularow{height}{x/symbol, x/symbol, ...}
+\newcommand{\formularow}[2]{\foreach \x/\t in {#2} {\node[lf] at (\x,#1) {$\t$};}}
+
+% proof trees
+\EnableBpAbbreviations
+\def\defaultHypSeparation{\hskip .25in}
+\def\ScoreOverhang{2pt}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+
+% ---------------------------------------------------------------- title
+\title{\textbf{When do two classical sequent proofs\\ have the same combinatorial proof?}\\[6pt]
+\large Proof identity, sequentialization and cut elimination in Lean~4}
+\author{João Camargo\thanks{Disclaimer: The author takes neither credit nor responsibility for the results in this article, and was aided by Astra~6.3 and Opus~5.6.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Hughes's combinatorial proof of a sequent forgets the order of the
+inferences. We determine exactly which cut-free classical propositional
+proofs it identifies. Over a fixed sequent, the strict translation gives
+a bijection between proofs modulo explicit local moves and combinatorial
+proofs passing a graph test, up to isomorphism. In McKinley's $\LKs$ the
+moves are permutations. In $\LK$ with weakening we use marks to remove
+unused subproofs and prove an obstruction to finite presentations by
+ordinary rule schemes. The graph test inspects connected components
+over conjunctions. In $\LKs$ it also recovers the exact number of $\Mix$
+rules. We give variants with constants and without $\Mix$.
+
+Cut elimination induces a relation on these classes. For a fixed
+derivation the order of processing independent cuts preserves the set
+of results, but changing the bracketing of two cuts can reduce four
+classes to two. For compound cuts in unit-free $\LKs$ without $\Mix$
+we characterize agreement and overlap with Hughes's procedure and
+determine when the timing of garbage collection affects the results.
+In unit-free $\LKw$ with $\Mix$, garbage collection gives a shortest
+representative. A finite recurrence gives exact minima in unit-free
+$\LKw$ and $\LK$ with or without $\Mix$. All named theorems are
+formalized in Lean~4.
+\end{abstract}
+
+\input{sections/01-introduction}
+\input{sections/02-combinatorial-proofs}
+\input{sections/03-sequent-calculi}
+\input{sections/04-same-graph}
+\input{sections/05-image}
+\input{sections/06-unified}
+\input{sections/07-locality}
+\input{sections/08-cut}
+\input{sections/09-comparison}
+\input{sections/10-literature}
+\input{sections/11-formalization}
+\input{sections/12-open}
+
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{5pt plus 1pt minus 1pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\crefalias{section}{appendix}
+\crefalias{subsection}{appendix}
+\input{sections/a-moves}
+\input{sections/b-lean-names}
+\input{sections/c-comparison}
+\input{sections/d-sources}
+
+\end{document}

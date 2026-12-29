@@ -1,0 +1,155 @@
+\section{How local can the moves be?}
+\label{sec:locality}
+
+The moves of \cref{sec:kernel} use marks and the empty proof. So a path between two ordinary
+proofs may lead through objects that are not proofs in the usual sense. Can this be avoided? The answer is no for
+rule schemes of the usual kind. It becomes yes if one of two restrictions is relaxed.
+
+\subsection{Ordinary schemes do not suffice}
+
+We first say what a rule scheme is. A \emph{pattern of size $s$} is a proof with at most $s$ rules in which some
+subproofs are left open. The open places are called holes. An \emph{ordinary scheme} of size $s$ consists of two
+patterns $l$ and $r$ of size $s$ with the following properties.
+\begin{itemize}
+\item Each hole occurs once in $l$, and $r$ contains only holes of $l$. The pattern $r$ may use a hole several times
+  or not at all. A hole that $r$ does not use may only be filled with proofs that have at most $s$ formulas in
+  their conclusion.
+\item If a subproof is moved to a different place, its formulas may get new names, but every occurrence
+  is renamed together with all its subformulas.
+\item The scheme is sound. If $l$ and $r$ are filled in the same way and have the same conclusion, then they have
+  isomorphic combinatorial proofs, in every context.
+\end{itemize}
+Many of the moves that we have seen are given by ordinary schemes of size at most $4$: the permutations, the exchange of weakening with other
+rules, the simplification of weakened inputs, and the two moves for $\LK$ mentioned before \cref{thm:marked}. Another one is the deletion of a useless axiom,
+\[
+\wedge\bigl(\Wk_A\,\pi,\ \ax(B,\nt B)\bigr)=\Wk_{A\wedge B}\,\Wk_{\nt B}\,\pi,
+\]
+and its mirror image. We call all these moves the \emph{basic moves}.
+
+\begin{theorem}
+\label{thm:nofinite}
+Let $\mathcal M$ be a finite set of ordinary schemes. Then there are a sequent $\Gamma$ and two proofs of $\Gamma$ in
+$\LK$, both without $\Mix$, that have isomorphic combinatorial proofs and that are not connected by applications of the schemes
+in $\mathcal M$ and of the basic moves, as long as all intermediate objects are proofs of $\Gamma$ without marks.
+\end{theorem}
+
+\begin{proof}[Idea of the proof]
+Let $s\geq4$ be at least the size of all schemes in $\mathcal M$. Take
+\[
+Y=y_1\wedge(y_2\wedge\dots\wedge y_s),\qquad
+B=c_1\vee(c_2\vee\dots\vee(c_s\vee Y)).
+\]
+Let $\kappa$ be the proof of $B,\nt y_1,\dots,\nt y_s$ that first proves $Y$ from the axioms $y_i,\nt y_i$ and then
+applies $\vee_1$ $s$ times. Consider
+\[
+\pi=\wedge\bigl(\Wk_e\,\ax(d,\nt d),\ \kappa\bigr),
+\]
+a proof of $e\wedge B,\ d,\ \nt d,\ \nt y_1,\dots,\nt y_s$. As $e$ is weakened, $\kappa$ is useless. So $\cp(\pi)$ is
+the single link on $d,\nt d$, and $\gc(\pi)$ consists of the axiom on $d,\nt d$ and weakenings.
+
+Say that a proof \emph{carries a full clique} if over some copy of $Y$ in its conclusion there are vertices
+over all of $y_1,\dots,y_s$ that are pairwise adjacent. The subproof $\kappa$ of $\pi$ carries one, and no subproof of $\gc(\pi)$
+does. We claim that no single move can remove the last full clique from a proof of $\Gamma$.
+A subproof that carries a full clique has at least $s+1$ formulas in its conclusion, namely one that contains $Y$ and the
+$s$ formulas that contain the other ends of the links. So it cannot sit in a hole that is dropped. If its hole is kept, moved or
+copied, then the clique goes with it, since occurrences are renamed as a whole. Finally, the
+conjunction $e\wedge B$, which makes the clique useless, is separated from $Y$ by $s+1$ rules that introduce $B$ and $e\wedge B$. A pattern with
+at most $s$ rules cannot contain all of them, so a sound scheme cannot use the reason why the clique is useless.
+\end{proof}
+
+The theorem does not contradict \cref{thm:garbage}, since garbage collection is not a scheme of bounded size. It also
+explains the role of marks. A mark carries the information that something is useless from the place where
+this is visible to the place where it is needed.
+
+\subsection{Two ways out}
+
+\begin{theorem}
+\label{thm:finite}
+Consider sequents without constants.
+\begin{enumerate}[label=(\alph*)]
+\item For $\LKw$ there is a set of $40$ schemes with marks and without the empty proof that, together with the permutations, is
+  complete: two proofs have isomorphic combinatorial proofs if and only if the schemes connect them.
+  Each scheme has at most four rules on each side and uses each hole exactly once on each side.
+\item For $\LK$ there is a set of $8$ schemes without marks that is complete together with the basic moves, if a scheme
+  may exchange the names of two arbitrary formula occurrences inside a subproof. Each scheme has at most five rules on each side. The empty proof is allowed here.
+\item Suppose a fixed bound applies to every occurrence name compared
+  by a side condition or exchanged by a substitution. Each such name
+  must be obtained by prefixing at most that many address digits to a
+  name on which a rule of the left pattern acts. Then no finite family
+  of these schemes is complete.
+\end{enumerate}
+\end{theorem}
+
+Part (a) shows that the empty proof is a convenience, while \cref{thm:nofinite} shows that marks are not. In part (b), names are only
+exchanged above conjunctions that have a weakened conjunct. This is sound, because nothing above the other conjunct survives in the combinatorial
+proof. One can object that such a move is not a rule permutation in any usual sense. It exchanges unrelated formulas,
+at any depth. Part (c) rules out a uniform bound on the depth reached by substitutions and side conditions together.
+
+\Cref{tab:finite} gives the answers in the other settings. The only change occurs for $\LKw$ with constants, if $\top$ may
+not be contracted. The reason is the sequent $\top,\ p\wedge(\top\wedge\dots\wedge\top)$ with $n+1$ occurrences of $\top$ in the second formula. Marked
+proofs without the empty proof have either one axiom $\top$ or at least $n+2$ of them, and no bounded move crosses this gap.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{without constants} & \multicolumn{2}{c}{with constants}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Kind of scheme & $\Mix$ & no $\Mix$ & $\Mix$ & no $\Mix$\\
+\midrule
+Marks and the empty proof, $\LKw$ and $\LK$ & yes & yes & yes & yes\\
+Marks only, $\LKw$, $\top$ not contracted & yes (40) & yes (43) & no & no\\
+Marks only, $\LKw$, $\top$ contracted & -- & -- & yes (43) & yes (47)\\
+Ordinary schemes, $\LK$ & no & no & no & no\\
+No marks, arbitrary exchange of names, $\LK$ & yes (8) & yes (10) & yes (12) & yes (12)\\
+\bottomrule
+\end{tabular}
+\caption{Is there a finite complete set of schemes? The numbers are the sizes of the sets that were found. In the columns
+without $\Mix$, both the given proofs and all intermediate proofs are without $\Mix$. In the second and third rows each scheme uses each hole
+exactly once on each side.}
+\label{tab:finite}
+\end{table}
+
+\subsection{Irredundancy and minimum size}
+
+Fix a complete family $\mathcal F$ of schemes, keeping its background
+moves fixed. A scheme is \emph{needed} in $\mathcal F$ if every
+complete subfamily contains it. A complete subfamily is
+\emph{irredundant} if deleting any of its members destroys completeness.
+Such a family need not have minimum cardinality.
+
+\begin{theorem}
+\label{thm:minimal}
+The complete sets in \cref{tab:finite} can be reduced as follows.
+\begin{enumerate}[label=(\alph*)]
+\item Of the $40$ schemes for $\LKw$, $14$ are needed, and each of the other $26$ can be left out. There is a complete subset of $22$ schemes from which
+  no scheme can be left out.
+\item Of the $43$ schemes for $\LKw$ without $\Mix$, $17$ are needed and $26$ are not. Again there is a complete subset of $22$ schemes from which no scheme can be
+  left out.
+\item Of the $10$ and $12$ schemes in the last row of \cref{tab:finite}, $6$ and $8$ are needed. There are complete subsets of $7$ and $9$ schemes from which none
+  can be left out.
+\end{enumerate}
+\end{theorem}
+
+The minimum in both (a) and (b) is $21$. Consider (b). In addition
+to the 17 individually necessary schemes, four disjoint pairs each
+require at least one representative. This gives $17+4=21$.
+To attain it, push marks down to the axioms and remove them there.
+This changes the choice of schemes. Deleting any member of the
+irredundant family of 22 fails.
+
+With constants and contraction of $\top$, the corresponding minima
+are $22$ and $22$. For the three families that exchange names, of
+sizes $8$, $10$ and $12$, the minima are $7$, $7$ and $9$.
+These counts minimize over subsets of the indicated family, keeping
+the background moves fixed.
+
+For the moves with the empty proof the situation is simpler. \Cref{app:marked} sorts them into eight kinds and one
+auxiliary move.
+
+\begin{theorem}
+\label{thm:eight}
+The eight kinds of marked moves alone, without permutations, connect every proof $\pi$ in $\LK$ with $\gc(\pi)$. None of the
+eight kinds can be omitted.
+\end{theorem}

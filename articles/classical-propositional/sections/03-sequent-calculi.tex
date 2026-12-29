@@ -1,0 +1,141 @@
+\section{Sequent proofs and their graphs}
+\label{sec:calculi}
+
+\subsection{Three calculi}
+
+The rules are shown in \cref{fig:rules}. Exchange is implicit. The rules $\wedge$
+and $\Mix$ split the context, and there are three rules for $\vee$. The rules
+$\vee_0$ and $\vee_1$ introduce one of the disjuncts without a proof. We use three
+combinations of the rules.
+
+\begin{figure}[ht]
+\[
+\begin{array}{c@{\hspace{2.6em}}c@{\hspace{2.6em}}c@{\hspace{2.6em}}c}
+\rul{\ax}{\vphantom{\Gamma}}{A,\ \nt A} &
+\rul{\vee_0}{\Gamma,\ A}{\Gamma,\ A\vee B} &
+\rul{\vee_1}{\Gamma,\ B}{\Gamma,\ A\vee B} &
+\rul{\vee}{\Gamma,\ A,\ B}{\Gamma,\ A\vee B}
+\\[4.5ex]
+\rul{\wedge}{\Gamma,\ A\qquad \Delta,\ B}{\Gamma,\ \Delta,\ A\wedge B} &
+\rul{\Mix}{\Gamma\qquad\Delta}{\Gamma,\ \Delta} &
+\rul{\Ct}{\Gamma,\ A,\ A}{\Gamma,\ A} &
+\rul{\Wk}{\Gamma}{\Gamma,\ A}
+\end{array}
+\]
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Calculus & Axioms $\ax$ & Contraction $\Ct$ & Weakening $\Wk$\\
+\midrule
+$\LKs$ (McKinley~\cite{McKinley}) & literals $A$ & literals and conjunctions & not allowed\\
+$\LKw$ & literals $A$ & literals and conjunctions & all formulas\\
+$\LK$ & all formulas $A$ & all formulas & all formulas\\
+\bottomrule
+\end{tabular}
+\end{center}
+\caption{The rules and the three calculi. All three contain the rules for
+$\wedge$ and $\vee$ and the $\Mix$ rule. We say explicitly when $\Mix$ is
+excluded.}
+\label{fig:rules}
+\end{figure}
+
+The calculus $\LKs$ is McKinley's. It proves every valid \emph{formula}. It does
+not prove every valid \emph{sequent}, since it cannot introduce a formula that
+plays no role in the proof. For example, $p,\nt p,q$ has no proof in $\LKs$
+(\cref{sec:provability}).
+
+\subsection{The graph of a proof}
+
+\begin{definition}
+\label{def:drawing}
+The \emph{drawing} $\dr(\pi)$ of a cut-free proof $\pi$ of $\Gamma$ is a graph with
+links and a map from its vertices to the literals of $\Gamma$. It is defined
+by recursion on $\pi$.
+\begin{itemize}
+\item An axiom on a literal $a$ gives one link without an edge. Its vertices lie over $a$ and
+  $\nt a$. An axiom on a formula $A$ gives one vertex over each literal of $A$ and
+  $\nt A$, all edges of $\Gr(A,\nt A)$, and a link for each pair of corresponding
+  literals.
+\item For an $\wedge$-rule, take the drawings of the two premises side by side
+  and add an edge between every vertex over $A$ and every vertex over $B$.
+\item For a $\Mix$ rule, take the two drawings side by side.
+\item The rules for $\vee$ and weakening add neither vertices nor edges.
+\item Contraction keeps the graph. The vertices over the two copies of $A$ now lie
+  over the same formula.
+\end{itemize}
+\end{definition}
+
+If all axioms of $\pi$ are on literals, then two vertices are joined exactly if some $\wedge$-rule in $\pi$ has
+one of them over its first conjunct and the other over its second.
+
+Why can $c$ be unused in \cref{fig:first}? The disjunction
+$\nt b\vee c$ creates no edge to $c$, so no vertex needs a lift to it.
+A conjunction can impose just such a demand. In the left derivation
+of \cref{fig:dead}, the $\wedge$-rule joins a weakened $c$ to $b$.
+The vertex over $b$ has to lift the edge to $c$, but has no neighbour
+in the drawing. Following Hughes~\cite{HughesInvariants}, we delete the
+entire link containing that vertex and repeat until every remaining
+vertex has its lifts.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[b]{.48\textwidth}
+\centering
+\AXC{$d,\ \nt d$}
+\RL{$\Wk$}
+\UIC{$d,\ \nt d,\ c$}
+\AXC{$b,\ \nt b$}
+\RL{$\wedge$}
+\BIC{$d,\ \nt d,\ c\wedge b,\ \nt b$}
+\DisplayProof
+
+\medskip
+\begin{tikzpicture}[x=1cm,y=1cm]
+\formularow{0}{0/d, 0.3/{,}, 1/\nt d, 1.3/{,}, 2/c, 2.5/\wedge, 3/b, 3.3/{,}, 4/\nt b}
+\node[t1] at (0,.8) {1};
+\node[t1] at (1,.8) {1};
+\node[dead] at (3,.8) {2};
+\node[dead] at (4,.8) {2};
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}[b]{.48\textwidth}
+\centering
+\AXC{$d,\ \nt d$}
+\RL{$\Wk$}
+\UIC{$d,\ \nt d,\ \nt b$}
+\RL{$\Wk$}
+\UIC{$d,\ \nt d,\ c\wedge b,\ \nt b$}
+\DisplayProof
+
+\medskip
+\begin{tikzpicture}[x=1cm,y=1cm]
+\formularow{0}{0/d, 0.3/{,}, 1/\nt d, 1.3/{,}, 2/c, 2.5/\wedge, 3/b, 3.3/{,}, 4/\nt b}
+\node[t1] at (0,.8) {1};
+\node[t1] at (1,.8) {1};
+\end{tikzpicture}
+\end{minipage}
+\caption{Two proofs $U$ (left) and $V$ (right) with their drawings. In the drawing of $U$ the dashed
+link fails the lifting condition, since nothing lies over $c$. After its removal
+the two drawings agree, so $\cp(U)=\cp(V)$.}
+\label{fig:dead}
+\end{figure}
+
+\begin{definition}
+\label{def:hub}
+Call a set of links of $\dr(\pi)$ \emph{closed} if in the subgraph induced by its
+vertices every vertex satisfies the lifting condition. The union of two closed sets
+is closed, so there is a largest closed set. The subgraph it induces is called the
+\emph{hub} of $\dr(\pi)$, and we denote it by $\cp(\pi)$.
+\end{definition}
+
+\begin{theorem}
+\label{thm:cp}
+If $\pi$ is a cut-free proof of $\Gamma$ in $\LK$, then $\cp(\pi)$ is a
+combinatorial proof of $\Gamma$. If $\pi$ is a proof in $\LKs$, then
+$\cp(\pi)=\dr(\pi)$.
+\end{theorem}
+
+In particular the hub of the drawing of a proof is never empty. Hughes calls the
+drawing itself a \emph{lax} combinatorial proof. All our theorems are about the
+strict version $\cp(\pi)$. For proofs in $\LKs$ there is no difference.

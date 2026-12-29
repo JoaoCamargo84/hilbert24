@@ -1,0 +1,295 @@
+\section{Comparing two procedures for cut elimination}
+\label{sec:comparison}
+
+Hughes~\cite[\S6]{HughesInvariants} joins proofs of $\Gamma,A$ and
+$\Delta,\nt A$ by $A\wedge\nt A$. A compound step takes projections
+of the whole proof and joins them, so a context link can be copied.
+A literal step inserts copies of one part into the other.
+\emph{Collection} removes links that lack a witness for skew lifting.
+When can changing the time of collection change the results?
+
+\subsection{Four sets of results}
+\label{sec:hughes}
+
+Fix two unit-free inputs. We compare classes over $\Gamma,\Delta$ up
+to isomorphism. All three policies for Hughes include final collection.
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+Set & Procedure & Collection policy\\
+\midrule
+$G$ & Graph calculation of \cref{sec:cut} & Fixed by the reduction rules\\
+$E$ & Hughes & Before every step\\
+$L$ & Hughes & Only at the end\\
+$H$ & Hughes & Arbitrary interleavings\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $E\subseteq H$ and $L\subseteq H$. We ask about
+\emph{agreement} ($E=G$), \emph{contact} ($E\cap G\ne\varnothing$)
+and \emph{insensitivity} to collection time ($H=E$). In the last
+comparison it suffices to check $H\subseteq E$. Comparing only the
+two extreme policies would leave the intermediate schedules untested.
+
+\begin{theorem}
+\label{thm:hughescut}
+For unit-free cuts the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item Every order terminates, including arbitrary interleavings with collection.
+  Each cut reduction lowers the number of conjunctions and non-outermost
+  disjunctions by one.
+\item For a literal cut, $H=G$ if and only if neither input contains a set of
+  links that avoids the cut formula and is a combinatorial proof by itself. Proofs in $\LKs$ without $\Mix$ never contain such a set.
+\item Every compound cut formula admits $\Mix$-free $\LKs$ inputs
+  with $H\cap G=\varnothing$.
+\item If exactly one input uses the cut formula, then $L\setminus E\ne\varnothing$. If no input uses the cut formula, or if it
+  is a literal that both inputs use, then $H=E$. If both inputs use a compound cut formula, examples
+  of both $H=E$ and $H\ne E$ exist when $\Mix$ is allowed.
+\end{enumerate}
+\end{theorem}
+
+\subsection{A common result and two extra results}
+\label{sec:twice}
+
+Consider the cut in \cref{fig:twice}. The left input uses each leaf
+of $p\vee\nt p$ once. In the right input, contraction sends two links
+to the same leaf $\nt p$ of $\nt p\wedge p$. We call the example
+\lean{twice}. Both derivations are in $\LKs$ without $\Mix$.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[c]{.28\textwidth}
+\centering
+\AXC{$p,\ \nt p$}
+\RL{$\vee$}
+\UIC{$p\vee\nt p$}
+\DisplayProof
+\end{minipage}\hfill
+\begin{minipage}[c]{.68\textwidth}
+\centering
+\AXC{$p,\ \nt p$}
+\AXC{$p,\ \nt p$}
+\RL{$\wedge$}
+\BIC{$p\wedge p,\ \nt p,\ \nt p$}
+\RL{$\Ct$}
+\UIC{$p\wedge p,\ \nt p$}
+\AXC{$p,\ \nt p$}
+\RL{$\wedge$}
+\BIC{$p\wedge p,\ \nt p\wedge p,\ \nt p$}
+\DisplayProof
+\end{minipage}
+\caption{Cut the left conclusion against the middle formula of the
+right conclusion. The result sequent is $p\wedge p,\nt p$.}
+\label{fig:twice}
+\end{figure}
+
+Each pair $(n,k)$ records the number of links and the number of
+$\Mix$ rules in an $\LKs$ realization. The lists are exhaustive up
+to isomorphism. To establish contact we also need to identify the
+common graph, since counts alone need not distinguish proof classes.
+The Lean declaration \lean{Hughes.Examples.twice_lists} proves both facts.
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Procedure & Classes & $(n,k)$ for each class\\
+\midrule
+Graph calculation $G$ & 1 & $(2,0)$\\
+Early collection $E$ & 3 & $(2,0),\ (4,1),\ (4,2)$\\
+Late collection $L$ & 4 & $(4,1),\ (4,2),\ (6,2),\ (6,4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here the unique class in $G$ is precisely the class in $E$ that
+has a $\Mix$-free realization. Thus there is contact. The two
+four-link classes in $E$ witness failure of agreement. Finally,
+either six-link class belongs to $L\subseteq H$ and cannot belong
+to $E$. The same cut therefore witnesses sensitivity to collection
+time.
+
+\subsection{Criteria on the two inputs}
+\label{sec:criteria}
+
+\paragraph{Single uses.}
+For inputs from $\LKs$ without $\Mix$ that use each leaf of the compound
+cut formula exactly once, there is a short test. Connect links by edges
+outside the cut or by incidence at another pending cut, and take the
+connected parts. A part is shared if it reaches both sides of the chosen
+cut or both halves of its conjunctive side. Agreement holds if and only
+if \emph{every} connective passes the test with just its ancestors already
+separated. Contact holds if and only if \emph{some} order avoids sharing. With contraction or unused leaves a copied
+link can itself become garbage. The following tests retain the identities
+of copies.
+
+\paragraph{Rankings of the input occurrences.}
+Give each input link a name and distinguish its two ends by sign.
+A ranking orders the nodes of the cut formula with ancestors first and
+chooses one of the two orientations at each leaf. The objects tested
+against the order are terms built from the input names. At a connective,
+colours distinguish the whole disjunctive side and the two projections on
+the conjunctive side. At a literal, a term can be retained on its own or
+paired with another term. The first factor of a pair indexes the copy.
+Two tests on terms recover the location of an end and adjacency of two
+ends. For instance, two ends internal to copies can be adjacent only
+when their copy indices agree.
+
+One may insert exclusions into the order. A term may be excluded only
+when one of its ends has a demand of the skew fibration with no witness
+among the terms still allowed at that rank. Excluding a term rules out
+later terms that require it. A \emph{complete} ranking accounts for
+all formula nodes and leaves no unmet demand at the end. A \emph{full}
+ranking is complete and also leaves no unmet demand just before each
+formula node. Two rankings \emph{match} if a bijection of their admissible
+terms preserves the locations of both ends and all tests of adjacency.
+
+\paragraph{Independent tests at the context roots.}
+At each remaining root prescribe a set of allowed expansion labels,
+including names on the signed leaves. Their product is a \emph{rectangle}.
+A rectangle is positive if it belongs to every family satisfying the
+closure conditions on the two labelled inputs. These conditions start
+with the axiom, pull constraints back through the structural rules and
+test both copies at a contraction of the distinguished occurrence.
+At a conjunction they use the tests for its subformulas in both possible
+orders, keeping common names on shared coordinates. The rules for both tests and a calculation for
+\cref{fig:twice} are in \cref{app:comparison}.
+
+For example, if the first root admits labels $a,a'$ and the second
+admits $b,b'$, the rectangle includes all four pairings. Even if the
+names match up only for $(a,b)$ and $(a',b')$, a property forced by this
+rectangle must hold for $(a,b')$ and $(a',b)$ as well. This distinction
+matters when testing the absence of a match.
+
+Write $D(P)$ if, for some order of the roots on each side (cut first) and
+some sound labelling of the inputs, a positive rectangle
+forces $P$ on \emph{every} assignment of labels in it. Write $R_w$ for
+the test that the labelled ends, their pairing and their adjacency can
+be identified with those of ranking $w$ by a common naming. Let $R$
+mean that $R_w$ holds for some full ranking $w$. In $D(R)$ the ranking
+can depend on the assignment.
+
+Each criterion below must hold for every fresh address assigned
+to the cut. The address serves only to distinguish the two ports
+and their descendants from the context.
+
+\begin{samepage}
+\begin{theorem}[Comparison on the inputs]
+\label{thm:input-comparison}
+Consider a compound cut between two proofs in $\LKs$ without $\Mix$.
+There is no restriction on the number of times a leaf is used.
+\begin{enumerate}[label=(\alph*)]
+\item Agreement holds exactly when $D(R_w)$ holds for every full ranking
+      $w$ and $D(\neg R)$ fails.
+\item Contact holds exactly when $D(R)$ holds.
+\item Insensitivity holds exactly when every complete ranking matches
+      some full ranking. This equivalence also holds for arbitrary
+      combinatorial proofs over finite sequents, allowing $\Mix$ and
+      unused roots, when both inputs meet the cut formula.
+\end{enumerate}
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+Put $\Omega=\Gamma,\Delta$ and fix a fresh address $c$ for the cut.
+No root of $\Omega$ may be $c$ or a descendant of $c$. Such an
+address exists since $\Omega$ is finite. We prove the equivalences
+for each such choice, as required by the tests.
+
+\smallskip\noindent\emph{What a ranking represents.}
+For a complete ranking $w$, take one link per surviving term. Give its
+two signed ends the locations and adjacency specified by the tests, and
+write $[w]$ for its class over $\Omega$. Then
+\begin{equation}\label{eq:words}
+ H=\{[w]\mid w\text{ complete}\},\qquad
+ E=\{[w]\mid w\text{ full}\}.
+\end{equation}
+Indeed, after any prefix the current links correspond bijectively to
+the surviving terms, with both locations and adjacency preserved.
+Initially the bijection is the naming of the input links. A projection
+adds a tag to a retained link, and a substitution indexes an inserted
+link by the link at which the copy is made. An exclusion is allowed
+exactly when the corresponding link can be collected. The same
+correspondence therefore extends in either direction at each step.
+\Cref{app:ranking} gives the incidence rules and checks the induction,
+including the case in which only one end of a copy is moved.
+At the end, absence of a missing witness gives final collection.
+Requiring this at every formula step gives precisely early collection.
+In particular $[w]$ exists, and two rankings match precisely when
+their classes coincide. Thus $H\subseteq E$ says that every complete
+ranking has a full match. Since $E\subseteq H$, this proves~(c).
+No sequentialization was used.
+
+\smallskip\noindent\emph{What a rectangle detects.}
+Call a labelling a \emph{view} of $Z$ if, in the indicated order of
+roots, its signed leaves, pairs, edges and locations present $Z$.
+Suppose a test $P$ on labellings has value $Q(Z)$ on every view of
+$Z$. It may behave arbitrarily on other assignments. We claim
+\begin{equation}\label{eq:detect}
+ D(P)\quad\Longleftrightarrow\quad
+       \exists Z\in G\quad Q(Z).
+\end{equation}
+For fixed input views, a rectangle is positive exactly when it
+contains an output labelling of the calculation in \cref{sec:cut}.
+The proof in \cref{app:rectangle} is by induction on the cut formula.
+In particular, the two child tests at a conjunction are nested.
+The second uses the label that the first leaves on the other child.
+
+Now take a rectangle witnessing $D(P)$. Choose the output labelling
+whose existence positivity guarantees. The soundness of the input
+views ensures that this labelling presents a class $Z$ over $\Omega$,
+and the calculation puts $Z$ in $G$. Since \emph{every} assignment in
+the rectangle satisfies $P$, this one gives $Q(Z)$. Conversely, take
+a calculation giving $Z\in G$ with $Q(Z)$. Keep its order of roots and
+its input names. At each output root allow just the label produced
+there. The resulting singleton rectangle is positive and its sole
+assignment satisfies $P$. This proves \eqref{eq:detect}. Requiring
+only \emph{some} assignment satisfying $P$ in the forward argument
+would permit two different witnesses, one for positivity and one for
+$P$.
+
+\smallskip\noindent\emph{Comparing the classes.}
+On a view of $Z$, the test $R_w$ asks for a bijection from its leaves
+to the signed ends of the terms of $w$. The bijection must preserve
+sign and location, identify the two members of each pair with the two
+ends of one term, and preserve and reflect adjacency. This is exactly
+$Z=[w]$ in the quotient. By \eqref{eq:words}, $R$ on this view means
+$Z\in E$. Applying \eqref{eq:detect} three times gives
+\[
+\begin{aligned}
+ D(R_w)&\ \Longleftrightarrow\ [w]\in G &&(w\text{ full}),\\
+ D(R)&\ \Longleftrightarrow\ G\cap E\ne\varnothing,\\
+ D(\neg R)&\ \Longleftrightarrow\ G\setminus E\ne\varnothing .
+\end{aligned}
+\]
+The first line for all full $w$ gives $E\subseteq G$. The witnessing
+rectangle may vary with $w$. Negating the last line gives the reverse
+inclusion, proving~(a). The middle line proves~(b).
+\end{proof}
+
+These are characterizations in terms of the inputs. The quantifier
+over closed families in the rectangle test carries no efficiency claim.
+The bound of \cref{thm:cost} concerns the join test.
+
+\subsection{The 308 small cuts}
+For one propositional variable, at most two nested connectives and at
+most four links in total, there are 308 compound cuts between proofs in
+$\LKs$ without $\Mix$ using every leaf, up to isomorphism, renaming of
+roots and exchange of the inputs. In each case $G$ is a singleton.
+The Lean checks of \cref{thm:input-comparison}(a) and (b) give the following partition.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Relation of early collection to the calculation & Cuts\\
+\midrule
+Agreement & 264\\
+Contact without agreement & 12\\
+No contact & 32\\
+\bottomrule
+\end{tabular}
+\end{center}
+On the same sample $L\cap G$ is always empty. A separate Lean check
+exhibits, for each of the 308 cuts, a class in $L\setminus E$. This
+proves sensitivity throughout the sample. The universal statement
+about $H$ and $E$ in \cref{sec:open} remains open. The timing test has also been checked
+in Lean on two compound cuts with both ports used. It holds on the
+linked example called Example~C and fails on \lean{delay}.

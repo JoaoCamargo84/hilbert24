@@ -1,0 +1,134 @@
+\section{The unified theorem}
+\label{sec:unified}
+
+\subsection{Statement}
+
+\Cref{sec:kernel} describes when two proofs have the same combinatorial proof, and
+\cref{sec:image} describes which combinatorial proofs occur. Together they give the
+bijection announced in the introduction.
+
+\begin{theorem}
+\label{thm:unified}
+Let $S$ be one of the calculi in \cref{tab:systems}, and let $\Gamma$ be a sequent. Write $\approx_S$ for the
+equivalence on proofs given by the moves of $S$. Then
+\[
+[\pi]\;\longmapsto\;[\cp(\pi)]
+\]
+is a bijection from the proofs of $\Gamma$ in $S$ modulo $\approx_S$ to the combinatorial
+proofs of $\Gamma$ that pass the test of $S$, modulo isomorphism over $\Gamma$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Calculus & $\Mix$ & Moves & Test on $X$\\
+\midrule
+$\LKs$ & allowed & permutations & join test, and every formula is hit\\
+$\LKs$ & exactly $k$ & permutations & the same, and $\size X=2(1+\Joins(X)+k)$\\
+$\LKs$ without $\vee_0,\vee_1$ & allowed & permutations without $\vee_0,\vee_1$ & join test, and nothing is unused\\
+$\LKs$ without $\vee_0,\vee_1$ & none & permutations without $\vee_0,\vee_1$ & the same, and $\size X=2(1+\Joins(X))$\\
+$\LKw$, $\LK$ & allowed & permutations and marked moves & join test\\
+$\LKw$, $\LK$ & none & the same without $\Mix$ & join test, and $\Gamma$ contains a conjunction or $\size X=2$\\
+\bottomrule
+\end{tabularx}
+\caption{Calculi without constants. A formula is \emph{hit} if a vertex lies over it. ``Nothing is unused''
+means that every formula of $\Gamma$ is hit and that, within each component of the join test, both parts
+of every disjunction are hit. In each row all proofs on the way from one proof to another belong to the calculus
+(with marks in the last two rows).}
+\label{tab:systems}
+\end{table}
+
+\begin{proof}[Proof sketch]
+The kernel results of \cref{sec:kernel} give both directions needed
+for the quotient. A move preserves the image class, so the displayed
+map is well defined. Conversely, two derivations with isomorphic images
+are connected by moves in the specified calculus, so the map is
+injective. The image theorems of \cref{sec:image} and their restrictions
+in \cref{tab:systems} give surjectivity. To invert the map, choose any
+sequentialization of a graph that passes the test and take its class.
+Injectivity makes this choice immaterial.
+\end{proof}
+
+The bijections for different calculi fit together. Every proof in $\LKs$ is a proof in $\LKw$, and every proof
+in $\LKw$ is a proof in $\LK$. The inclusions do not change the combinatorial proof, so they induce injective
+maps between the sets of classes.
+
+\begin{corollary}
+\label{cor:maps}
+Let $\Gamma$ be a sequent without constants.
+\begin{enumerate}[label=(\alph*)]
+\item A class of proofs in $\LKw$ contains a proof in $\LKs$ if and only if its combinatorial proof hits every
+  formula of $\Gamma$.
+\item The inclusion of $\LKw$ into $\LK$ induces a bijection between the classes of proofs.
+\end{enumerate}
+\end{corollary}
+
+So contraction of disjunctions and axioms on compound formulas add no new classes of proofs.
+
+\subsection{Constants}
+\label{sec:constants}
+
+Add the constants $\top$ and $\bot$, with $\nt{\top}=\bot$,
+and a new axiom $\top$. The constant $\bot$ has no axiom of its own.
+It may occur, for example, in a formula introduced by weakening,
+in an unused disjunct or in the identity $\top,\bot$ of full $\LK$.
+A colour class is either a link between dual literals or a singleton
+over $\top$~\cite{HughesAnnals}. Each truth axiom gives one singleton.
+
+With these changes the theory carries over, but there are three points to note.
+
+\begin{itemize}
+\item \emph{The vertices for $\top$ are needed.} Consider $p\wedge\top,\nt p,\nt p$. One can apply the $\wedge$-rule
+  twice and contract $p\wedge\top$, or contract $p$ first and use a single axiom $\top$. The combinatorial
+  proofs have $6$ and $5$ vertices. If one deletes the vertices over $\top$, neither
+  is a skew fibration any more.
+\item \emph{Contraction of $\top$ matters.} Without contraction on $\top$,
+  apply the following test at each conclusion formula. At a disjunction,
+  inspect the two sides separately. At a conjunction, first separate
+  the connected components of the current induced subgraph, then inspect
+  each side of each component. At a $\top$ leaf, at most one vertex may
+  remain in the part being inspected. In the six-vertex example above,
+  the two vertices over $\top$ lie in different components over
+  $p\wedge\top$, so the test accepts them both. Two vertices over the
+  single conclusion $\top$ would fail. Full $\LK$ allows contraction
+  on $\top$ and omits this test. We treat both choices for $\LKs$ and
+  $\LKw$.
+\item \emph{The count changes.} In \cref{tab:systems} the number $\tfrac12\size X$ of links has to be replaced by the
+  number of classes of the colouring, since each axiom in $\LKs$
+  gives one class. In the last row the extra condition becomes that
+  $\Gamma$ contains a conjunction or $X$ has one colour class.
+\end{itemize}
+
+\begin{theorem}
+\label{thm:units}
+With these modifications, \cref{thm:unified} holds for $\LKs$, $\LKw$ and $\LK$ with $\top$ and $\bot$,
+with and without $\Mix$. (The two rows without $\vee_0,\vee_1$ are not included.)
+\end{theorem}
+
+On sequents without constants the larger calculus identifies the same proofs as before. For linear logic, constants are
+known to be a source of difficulty: equivalence of proofs in multiplicative linear logic with units is
+$\mathsf{PSPACE}$-complete~\cite{HeijltjesHouston}. Here the image test handles a truth axiom by a singleton colour
+class. No vertex lies over $\bot$.
+
+\subsection{Provability}
+\label{sec:provability}
+
+The unified theorem speaks about proofs. The following statement says for which sequents there are any.
+
+\begin{theorem}
+\label{thm:provability}
+The following holds with and without constants.
+\begin{enumerate}[label=(\alph*)]
+\item A sequent is valid if and only if it has a proof in $\LK$, if and only if it has a proof in $\LKw$. In both cases
+  $\Mix$ is not needed.
+\item A single formula is valid if and only if it has a proof in $\LKs$.
+\item The sequent $p,\nt p,q$ is valid but has no proof in $\LKs$.
+\end{enumerate}
+\end{theorem}
+
+Soundness follows from \cref{thm:hughes} applied to $\cp(\pi)$.
+Part (a) shows in particular that a valid sequent always has a combinatorial proof
+that passes the join test. Combinatorial proofs outside the image are additional proofs of sequents that are
+provable anyway.

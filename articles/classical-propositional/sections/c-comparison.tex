@@ -1,0 +1,376 @@
+\clearpage
+\section{Calculating the tests for a compound cut}\label{app:comparison}
+
+Here we supply the two representation arguments used in
+\cref{thm:input-comparison}. They have different objects. A ranking
+names an individual result of Hughes's procedure. A rectangle puts
+restrictions on the labels at the roots of the conclusion. We explain
+how to check each without quantifying over result graphs.
+
+\subsection{Following the ends of a link}\label{app:ranking}
+
+A location consists of a root and a path to a literal in that root.
+Keep the context roots $\Omega$ fixed. In addition keep a list of
+pending roots, each carrying a formula $B\wedge\nt B$. Initially the
+only pending root is $c$, with $B=A$. Move the locations on the two
+cut formulas under the left and right child of $c$, respectively.
+Keep the input adjacencies and add all edges across these two groups
+of ends. Give the input links distinct names, using disjoint sets for
+the two inputs. Each name is a term with two ends, one of each sign.
+
+At any point write $s(x,b)$ for the location of end $b$ of term $x$
+and $N(x,b;y,d)$ for adjacency. All right-hand sides in the rules
+below use the old table. Replace the entire table at each formula
+step. A subscript $z$ on a constructor records the pending root being
+treated. We suppress it when the step is clear.
+
+\paragraph{Splitting a connective at $z$.}
+Let $o\in\{0,1\}$ be the disjunction side at $z$, and $1-o$ the conjunction
+side. Replace $z$ by two roots $z_0,z_1$, with the corresponding
+pairs of children. A location with path $i j p$ at $z$ moves to path
+$i p$ at $z_j$. Other locations stay fixed. For each old term $x$,
+apply the following tests independently.
+\begin{center}
+\begin{tabularx}{.95\linewidth}{@{}lX@{}}
+\toprule
+New term & No end of $x$ lies in the following part of $z$\\
+\midrule
+$*x$ & The conjunction side.\\
+$j x$, $j\in\{0,1\}$ & The disjunction side or child $1-j$ of the
+conjunction side.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Thus a link away from $z$ can occur three times. With equal tags
+inherit adjacency from the two old ends. With different tags the ends
+are adjacent precisely if their new locations have the same root
+$z_j$ for some $j$. In particular, coincident context roots do not
+create edges between different copies.
+
+\paragraph{Eliminating a literal at $z$.}
+Choose a sign $t$ and write $\bar t$ for its opposite. Say that an
+end is \emph{at} $z$ when its location has root $z$. Keep a plain
+copy of each term avoiding $z$. Form a pair $(x,y)$ for each choice
+satisfying
+\[
+ x_t\text{ at }z,\qquad x_{\bar t}\text{ away from }z,\qquad
+ y_t\text{ away from }z.
+\]
+There is no requirement that $y_{\bar t}$ meet $z$. Give each new
+end a source, either in the outer graph or in a copy indexed by $x$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+New end & Source & Part\\
+\midrule
+Plain $y_b$ & $y_b$ & Outer\\
+$(x,y)_b$ with $y_b$ at $z$ & $x_b$ & Outer\\
+$(x,y)_b$ with $y_b$ away from $z$ & $y_b$ & Inner, index $x$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Read the location from the source. Two ends inherit adjacency of
+their sources if both are outer, or both are inner with the same
+index. All other pairs are nonadjacent. Delete the pending root $z$.
+
+\paragraph{Excluding a link.}
+Use $\sim$ for adjacency in the current target sequent, including
+the pending roots. One may delete $x$ and its two ends if, for some
+$b$ and target literal occurrence $v$,
+\[
+ s(x,b)\sim v
+ \quad\text{and}\quad
+ \forall y,d\quad N(x,b;y,d)\ \Longrightarrow\ s(y,d)\sim v .
+\]
+This includes the case of an isolated end with a demand. Retain
+the induced table on all other terms. Both this test and the two
+formula steps refer only to the original locations and incidences
+and the letters already read.
+
+\paragraph{Why the table is exact.}
+Induct on the letters. Match each current term to a link of the
+current reduction, carrying its two signs with it. At the start the
+new edges are exactly the join across the two cut formulas. At a
+connective the three projections keep precisely the links passing
+the three tests above. Projection takes induced subgraphs, so it
+accounts for all pairs with equal tags. Joining the two new pairs of
+ports accounts for exactly the cross-tag edges. At a literal, links
+outside the site give the plain terms. Each eligible outer link $x$
+has one inserted copy containing exactly the eligible $y$'s. An end
+replacing the external end of $x$ inherits that end's neighbours.
+Every other inserted end sees only its own copy. These are the three
+lines of the source table, including pairs for which both ends are
+inner. This extends the bijection in both formula cases.
+
+The exclusion condition is the negation of the skew lifting condition
+at a specified demand. Hence the bijection also transports and reflects
+each legal deletion. A missing witness stays missing when other links
+are removed. In particular a batch of currently deficient links can
+be removed one by one. Conversely a set of links supplying all its
+own witnesses survives every deletion, by induction on the deletions.
+A terminal collection is therefore the largest such set. For the cuts
+under consideration the result is a combinatorial proof by the
+validity of Hughes elimination. Reading off the same root, sign or
+excluded link at each step works from either a reduction or a
+ranking. This proves both assertions of \eqref{eq:words}.
+
+\paragraph{Tracing the common result in \cref{fig:twice}.}
+Call the left link $a$. On the right call the links with negative
+cut ends $x_1,x_2$, in the order of their positive ends in
+$p\wedge p$, and call the remaining link $y$. After the split the
+terms are $*a,0x_1,0x_2,1y$. Suppress the tags. The edges are
+$a_+x_i^-$ at the first child, $a_-y_+$ at the second and
+$x_1^+x_2^+$ in the context. Every demand has a witness.
+Choose the positive sign at the first child. The table now contains
+\[
+ y,\quad (a,x_1),\quad (a,x_2),\quad (a,y).
+\]
+The positive end of $(a,y)$ is inner and isolated at the second
+child. Its old neighbour $a_-$ has only outer replacements. The
+plain $y_+$, in contrast, sees the negative ends of both $(a,x_i)$.
+Exclude $(a,y)$. All remaining demands are met. Choose the positive
+sign again, now at the second child. The two surviving terms are
+$(y,(a,x_i))$ for $i=1,2$. Their positive ends are adjacent over the
+two leaves of $p\wedge p$, and both negative ends lie over $\nt p$.
+There are no further edges or exclusions. This identifies the actual
+two-link class in the table of \cref{sec:twice}.
+
+\subsection{Rectangles and the calculation on labels}\label{app:rectangle}
+
+\paragraph{Labels.}
+Use one cell per formula occurrence in an ordered list of roots.
+A cell of type $B$ is blank, written $0_B$, or carries a nonempty
+expansion. At a literal this is a nonempty multiset of names carrying the sign of that literal.
+At a conjunction it is a nonempty multiset of pairs of nonempty
+expansions of the children. Write $a\otimes b$ for one such pair.
+At a disjunction use the two child cells with at least one live
+(nonblank). Write $a\mathbin{\wp}b$ for this operation, returning a
+blank if both children are blank. Write $a+b$ for the sum at one
+type. Blanks are neutral, multisets add, and disjunctions add
+componentwise. Use $+$ pointwise on rows of equal types. Write $lm$
+for concatenation of rows, $a::l$ for prefixing a cell, and $0_l$
+for the blanks of the types in $l$.
+
+Draw one vertex at each signed name, put all edges across the two
+halves of each tensor pair, and take disjoint unions everywhere else.
+The path from a root to a leaf gives its location, ignoring multiset
+indices. Use natural numbers as names. Pair equal names.
+When testing arbitrary rows against a ranking, first require the
+correct cell type at every output root. Use the set of signed names
+as vertices. The record of sites of each vertex must agree exactly
+with the single location assigned by the ranking, and equality of
+names must correspond to equality of terms. Compare edges in both
+directions as in \cref{sec:criteria}. For a sound row require
+at least one vertex, distinct signed names, one occurrence of each
+sign for every name used, and dual literal labels for the two signs.
+Require also the nice colouring condition of \cref{sec:cps}, including
+nonadjacency of paired vertices. In an input view this drawing must
+present the given proof over the specified roots.
+
+\paragraph{Forcing.}
+A window $U$ is a list of sets of cells. Write $l\in U$ when lengths
+agree and every cell belongs to its prescribed set. For a family $F$
+of rectangles and a predicate $K$ put
+\[
+ F\Vdash K\quad\Longleftrightarrow\quad
+ \exists (U,V)\in F\quad
+ \forall l\in U\ \forall m\in V\quad K(l,m).
+\]
+Write $\mathcal M(T)$ for all rectangles meeting a relation $T$ on
+pairs of rows. The elementary identity
+\begin{equation}\label{eq:force}
+ \mathcal M(T)\Vdash K
+ \quad\Longleftrightarrow\quad \exists(l,m)\in T\quad K(l,m)
+\end{equation}
+will let us interpret nested tests. From left to right use the point
+of intersection. From right to left take singleton sets, one per
+coordinate. No closure under mixing different points of $T$ is needed.
+
+\paragraph{The recursion.}
+For rows $x::l$ and $z::f$ define a family
+$F_n(x,l\,|\,z,f)$. For a cut, the two head types are dual. Start with $F_0=\varnothing$. Include $(U,V)$
+in $F_{n+1}$ in any of the following cases.
+\begin{enumerate}[nosep]
+\item $x$ is blank and $(l,0_f)\in U\times V$.
+\item $z$ is blank and $(0_l,f)\in U\times V$.
+\item Both heads are live. Choose a side whose head is a literal or
+a conjunction. Put it first, interchanging the windows as well if
+necessary, and apply the closure test below with $F_n$.
+\end{enumerate}
+For the original inputs use $n$ equal to the number of nodes of the
+cut formula, including its leaves. This is the family of positive
+rectangles in \cref{sec:criteria}.
+
+\paragraph{The closure test.}
+Fix the chosen type $A$ and the opposite row $z::f$. Mark occurrences
+of the chosen type in a row $w$. A family $W$ assigns to each such
+row a set $W(w)$ of rectangles. The first window constrains the row
+of unmarked outputs in order, the second the accumulated copies of
+$f$. A marked occurrence contributes no slot to the first window.
+For $w$ initially mark only $x$ in $x::l$. The test requires
+$(U,V)\in W(w)$ for \emph{every} $W$ closed under the following rules.
+
+Here is a precise convention for reading the rules. A rule producing
+$(p,d)$ requires membership of each $(U,V)$ with $p\in U,d\in V$.
+For a rule with premise $w_1$ read its condition as
+$W(w_1)\Vdash K$, where $K$ requires the indicated decomposition,
+operations and membership of the resulting rows in the proposed
+windows. For two premises read
+\[
+ W(w_1)\Vdash
+ \bigl((l,d)\mapsto W(w_2)\Vdash
+       ((m,e)\mapsto K(l,d,m,e))\bigr).
+\]
+An indicated head must exist when it is read, before testing the
+next premise. Choices of a split, permutation or output are
+existential \emph{inside} the corresponding test. Thus they may
+depend on the rows already supplied. A failed type or shape check
+makes that condition false.
+
+\begin{enumerate}[leftmargin=*,label=\textup{(\roman*)}]
+\item \emph{Axioms.} For two unmarked dual literals carrying the two
+signs of one name, in negative, positive order, return that row and
+$0_f$. If either literal of type $A$ is marked and the other unmarked,
+return the one-cell row $[z]$ and $f$.
+\item \emph{Exchange and weakening.} Permute the input cells together
+with their marks. Attach one output cell of matching type to each
+unmarked position, permute these attachments with the inputs and
+read them back in order. For weakening prefix an unmarked blank to
+the input and the same blank to the first output. Leave the second
+output unchanged in both cases.
+\item \emph{Disjunction and contraction.} Combine two leading
+unmarked cells by $\wp$ or $+$, applying the same operation to
+the first two output cells and leaving the accumulated row alone.
+For two leading \emph{marked} cells with sum $x$, require membership
+of the very same rectangle for the row with one mark on $x$ whenever
+it belongs to the family for the two-mark row.
+\item \emph{Mix.} Concatenate the inputs. Tag every name in both
+output rows of the first premise by $i\mapsto 2i$, and likewise
+in the second by $i\mapsto 2i+1$. For the tagged outputs
+$(l,d),(m,e)$ return $(lm,d+e)$.
+\item \emph{Unmarked conjunction.} Replace two leading unmarked
+live cells, one per premise, by their tensor, then concatenate the
+tails. Tag the outputs as for $\Mix$ and write them
+$(a::l,d),(b::m,e)$. If both heads are live, return
+$((a\otimes b)::lm,d+e)$.
+If $a$ is blank, make the new head blank. In the row $me$ retain the
+largest set of names avoiding $b$ that meets both children or neither
+of every tensor summand in $me$. Such sets are closed under union.
+Restrict the cells to those names, dropping empty summands and using
+blanks where necessary. Split back at the old boundary and use the
+restricted $m,e$ in $lm,d+e$. The case of a blank $b$ is symmetric.
+\item \emph{Marked conjunction.} Use the same two input heads and
+mark the new tensor of type $A$. For premise outputs
+$(a::l,d),(b::m,e)$ use the following two child tests.
+\end{enumerate}
+
+\paragraph{The two child tests.}
+Split the opposite head as $z=u\mathbin{\wp}v$. Put $L=ld$ and
+$M=me$. In the left-first order require
+\[
+ F_n(a,L\,|\,u,v::f)\Vdash
+ \bigl((h,r)\mapsto
+    \exists w,k\quad r=w::k\ \land\
+    F_n(b,M\,|\,w,hk)\Vdash K\bigr).
+\]
+Here $K(q,t)$ requires a split $t=pc$ with $p$ of the types of $L$.
+Split $p=p_0p_1$ and $q=q_0q_1$ with $p_0,q_0$ of the types of
+$l,m$, respectively. The final requirements are
+\[
+ p_0q_0\in U,\qquad (p_1+q_1)+c\in V .
+\]
+In the right-first order interchange $(a,L,u)$ and $(b,M,v)$,
+then restore the two outputs to their original order before applying
+these requirements. Either order suffices. The head $w$ is the
+residual of $v$ after the first cut. Substituting the original $v$
+for $w$ would allow incompatible choices at the two cuts.
+
+\paragraph{Why closure is exact.}
+Fix a rank bound. Read the rules on individual rows, choosing one
+output per premise. At a marked
+conjunction perform the two indicated cuts at the preceding bound,
+in the chosen order. Call a finite tree of these operations a
+\emph{sweep}. Its marked leaves substitute the opposite proof, and
+the second row at each node records the copies of its context still
+to be contracted. For a given marked row $w$ let $T_w$ be the
+relation of pairs obtainable by such sweeps.
+
+Induct on $n$ to show that $F_n$ consists of the rectangles meeting
+the corresponding calculation on individual rows. At zero both
+relations are empty. At the successor step the two blank cases are
+immediate. For live heads fix the receiving side and the opposite
+input. We show that the intersection of all closed families at
+$w$ equals $\mathcal M(T_w)$.
+
+First, $w\mapsto\mathcal M(T_w)$ is closed. For an axiom use the
+displayed output. For a rule with one premise use \eqref{eq:force}
+to obtain an actual premise satisfying its output condition. For
+marked contraction take the witness in the unchanged rectangle.
+For a binary rule apply \eqref{eq:force} twice, first to choose the
+left premise and then the right one. At a marked conjunction use
+the rank induction hypothesis to apply \eqref{eq:force} to the two
+child tests in turn. This supplies the residual head of the
+opposite child and then a second calculation using that very
+residual. The final split puts the output in the proposed rectangle.
+Thus membership in every closed family implies a meeting with $T_w$.
+
+Conversely take any closed family and induct on a sweep. We show
+that it accepts \emph{every} rectangle containing the sweep's
+output. At each premise the induction hypothesis supplies, in
+particular, the rectangle of singleton coordinates at its actual
+output. These singleton choices force the required computation at
+exchange, weakening, disjunction, unmarked contraction, $\Mix$ and
+unmarked conjunction. At marked contraction apply the induction
+hypothesis directly to the proposed rectangle. At a marked
+conjunction also choose singleton rectangles for the two actual
+child cuts, available by the rank induction hypothesis. The recorded
+splits then satisfy the nested condition, in whichever order the
+sweep used. The axiom clauses start this induction. This proves the
+reverse inclusion and completes the rank induction.
+
+\paragraph{From the rows back to graphs.}
+The sweep describes the component calculation of \cref{sec:cut}
+in expansion notation. A tensor summand is a join of its two child
+drawings, hence connected. Different summands have no edges between
+them over that occurrence. Thus separating one component amounts
+to taking one summand, and distributing a mark over a sum lets the
+calculation treat each copy. At a literal the marked axiom replaces
+the link by the opposite input. Distinct copies stay disjoint under
+the two injections of names. Pointwise addition identifies the
+target occurrences while retaining the distinct vertices. If a
+tensor loses a child, a surviving set of whole links must avoid the
+discarded head and meet both halves of each remaining tensor or
+neither. These conditions also suffice by restricting the expansion
+at each summand. This is exactly the restriction in rule~(v).
+
+For a sweep of sound inputs, the injections keep distinct signed
+leaves apart, contraction preserves pairs and restriction keeps
+whole pairs. The resulting rows present the output of \cref{thm:onecut}.
+Conversely a calculation supplies these rows by reading the expansions
+of its premises, choosing their names and order of roots.
+Thus for a compound cut, forgetting these choices gives exactly $G$.
+
+\paragraph{A singleton rectangle for \cref{fig:twice}.}
+Use the names of \cref{app:ranking} for the literal cells.
+Choose the right input as receiver. Its marked head and context
+and the opposite input are
+\[
+ (x_1^-+x_2^-)\otimes y^+,\quad
+ [x_1^+\otimes x_2^+,y^-]
+ \qquad\text{and}\qquad a^+\mathbin{\wp}a^-,\quad [\,].
+\]
+Use the left-first order at the marked tensor. The first child cut
+pairs $x_1^-+x_2^-$ with $a^+$, carrying $a^-$ on the opposite side.
+Distribute the mark over the two summands. At each marked axiom
+return $[a^+]$ and $[a^-]$. The unmarked conjunction on the positive
+ends gives the two copies disjoint names, say $b,c$, and contracts
+the accumulated row. The first child thus returns
+\[
+ h=[b^+\otimes c^+],\qquad r=[b^-+c^-].
+\]
+In the second child test cut $y^+$ against the new head $b^-+c^-$.
+The marked axiom replaces $y^-$ by this sum and carries $h$ through
+unchanged. Restoring the order of the context roots gives the row
+$[b^+\otimes c^+,b^-+c^-]$. Use singleton windows throughout.
+Matching $b,c$ to $(y,(a,x_1)),(y,(a,x_2))$ preserves both pairs,
+their sites and the sole edge. This witnesses $D(R)$.

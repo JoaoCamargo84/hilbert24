@@ -1,0 +1,82 @@
+\section{The moves}
+\label{app:moves}
+
+Greek letters stand for proofs. We write $r(\pi)$ for the application of a rule $r$ to $\pi$, and we add the formula on which a rule acts as an index if necessary. A move can be applied to any subproof, in
+both directions.
+
+\subsection{Permutations}
+\label{app:permutations}
+
+Let $r,s\in\{\vee_0,\vee_1,\vee,\Ct\}$ be rules with one premise.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}r>{\raggedright\arraybackslash}p{7.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Families & Move & Condition\\
+\midrule
+10 & $r(s(\pi))=s(r(\pi))$ & $r$ and $s$ act on independent occurrences; one family for each unordered pair $\{r,s\}$\\
+4 & $\Mix(r(\pi),\rho)=r(\Mix(\pi,\rho))$, and the same in the right premise & \\
+4 & $\wedge(r(\pi),\rho)=r(\wedge(\pi,\rho))$, and the same in the right premise & $r$ does not produce the conjunct\\
+1 & $\wedge_F(\wedge_G(\pi,\rho),\sigma)=\wedge_G(\wedge_F(\pi,\sigma),\rho)$ & the conjunct of $F$ comes from $\pi$\\
+  & $\wedge_F(\wedge_G(\pi,\rho),\sigma)=\wedge_G(\pi,\wedge_F(\rho,\sigma))$ & the conjunct of $F$ comes from $\rho$\\
+  & and the two mirror images & \\
+1 & $\Mix(\wedge(\pi,\rho),\sigma)=\wedge(\Mix(\pi,\sigma),\rho)=\wedge(\pi,\Mix(\rho,\sigma))$, and the mirror images & \\
+1 & $\Mix(\pi,\rho)=\Mix(\rho,\pi)$ & \\
+1 & $\Mix(\Mix(\pi,\rho),\sigma)=\Mix(\pi,\Mix(\rho,\sigma))$ & \\
+1 & $\Ct_A(\pi)=\Ct_A(\pi')$ & $\pi'$ arises from $\pi$ by exchanging the two copies of $A$\\
+1 & $\Ct_A(\Ct_A(\pi))=\Ct_A(\Ct'_A(\pi))$ & three copies of $A$ are contracted: the first two first, or the last two first\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+These are 24 families. In $\LKs$ and $\LKw$, contraction is restricted to literals and conjunctions. In
+$\LK$ it applies to all formulas.
+
+\subsection{Marked moves}
+\label{app:marked}
+
+The numbers agree with those in \cref{sec:kernel}. In (1) and (4), $D$ is a formula of the conclusion that the last rule does not produce. In (4) the mark goes to the premise that
+contains $D$.
+
+\begin{center}
+\small
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{12.6cm}@{}}
+\toprule
+Kind & Moves\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+(1) & $r(\Wk_D\,\pi)=\Wk_D\,r(\pi)$ for $r\in\{\vee_0,\vee_1,\vee,\Ct\}$; \quad $\Wk_D\,\Wk_E\,\pi=\Wk_E\,\Wk_D\,\pi$;\\*
+    & $\Mix(\Wk_D\,\pi,\rho)=\Wk_D\,\Mix(\pi,\rho)$; \quad $\wedge(\Wk_D\,\pi,\rho)=\Wk_D\,{\wedge}(\pi,\rho)$; \quad and the mirror images\\[3pt]
+(2a) & $\Ct_A(\Wk_A\,\pi)=\pi$\\[3pt]
+(2b) & $\vee(\Wk_A\,\pi)=\vee_1(\pi)$; \quad $\vee(\Wk_B\,\pi)=\vee_0(\pi)$; \quad $\vee_0(\Wk_A\,\pi)=\Wk_{A\vee B}\,\pi=\vee_1(\Wk_B\,\pi)$\\[3pt]
+(2c) & $\wedge(\Wk_A\,\pi,\Wk_B\,\rho)=\Wk_{A\wedge B}\,\Mix(\pi,\rho)$\\[3pt]
+(3) & $\wedge(\Wk_A\,\pi,\rho)=\wedge(\Wk_A\,\pi,\mk_B\,\rho)$; \quad $\wedge(\pi,\Wk_B\,\rho)=\wedge(\mk_A\,\pi,\Wk_B\,\rho)$\\[3pt]
+(4) & $\mk_{A\vee B}\,{\vee}(\pi)=\vee(\mk_A\,\mk_B\,\pi)$; \quad $\mk_{A\vee B}\,{\vee}_0(\pi)=\vee_0(\mk_A\,\pi)$; \quad $\mk_{A\vee B}\,{\vee}_1(\pi)=\vee_1(\mk_B\,\pi)$;\\*
+    & $\mk_{A\wedge B}\,{\wedge}(\pi,\rho)=\wedge(\mk_A\,\pi,\mk_B\,\rho)$; \quad $\mk_A\,\Ct_A(\pi)=\Ct_A(\mk_A\,\mk_A\,\pi)$ with marks on both copies;\\*
+    & $\mk_D\,r(\pi)=r(\mk_D\,\pi)$ for $r\in\{\vee_0,\vee_1,\vee,\Ct,\Wk\}$; \quad $\mk_D\,\Mix(\pi,\rho)=\Mix(\mk_D\,\pi,\rho)$; \quad
+      $\mk_D\,{\wedge}(\pi,\rho)=\wedge(\mk_D\,\pi,\rho)$; \quad and the mirror images;\\*
+    & $\mk_D\,\mk_E\,\pi=\mk_E\,\mk_D\,\pi$; \quad $\mk_D\,\mk_D\,\pi=\mk_D\,\pi$\\[3pt]
+(5) & $\mk_A\,\ax(A,\nt A)=\Wk_A\,\Wk_{\nt A}\,\emp=\mk_{\nt A}\,\ax(A,\nt A)$\\[3pt]
+(6) & $\Mix(\pi,\emp)=\pi=\Mix(\emp,\pi)$\\[3pt]
+auxiliary & $\mk_A\,\Wk_A\,\pi=\Wk_A\,\pi$\\
+\end{longtable}
+\end{center}
+
+So there are eight kinds of moves, (1), (2a), (2b), (2c), (3), (4), (5) and (6), and one auxiliary move. \Cref{thm:eight} is about the eight kinds. The auxiliary move is not needed, but it
+gives shorter paths.
+
+\paragraph{Without $\Mix$.} If all proofs have to be without $\Mix$, then (2c) and (6) cannot be used. They are replaced by
+\[
+\wedge(\Wk_A\,\pi,\Wk_B\,\emp)=\Wk_{A\wedge B}\,\pi=\wedge(\Wk_A\,\emp,\Wk_B\,\pi).
+\]
+
+\paragraph{Full $\LK$.} Two moves are added, and (5) is allowed for all formulas $A$.
+\begin{itemize}
+\item $\Ct_{A\vee B}(\vee(\vee(\pi)))=\vee(\Ct_A(\Ct_B(\pi)))$, where $\pi$ proves $\Gamma,A,B,A,B$.
+\item $\ax(A\wedge B,\nt A\vee\nt B)=\vee\bigl(\wedge(\ax(A,\nt A),\ax(B,\nt B))\bigr)$.
+\end{itemize}
+
+\paragraph{Constants.} The axiom $\top$ behaves like an axiom with one formula: $\mk_\top\,\top=\Wk_\top\,\emp$.

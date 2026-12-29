@@ -1,0 +1,368 @@
+\clearpage
+\section{Source comparisons and counterexamples}\label{app:sources}
+
+We use equality up to isomorphism over a fixed conclusion. In
+particular, a change in the number of edges over a specified
+connective can distinguish two proofs with the same axiom links.
+For McKinley, section numbers, examples and page numbers below
+refer to \texttt{arXiv:1203.4084v1}. For Acclavio and Stra{\ss}burger
+we use the numbering of the \href{https://www.lix.polytechnique.fr/~lutz/papers/tableau-def.pdf}{authors' copy}
+of the IJCAR paper.
+
+\subsection{Hughes on invariants and cut elimination}
+
+Hughes~\cite[pp.~40--41]{HughesInvariants} proposes generation of the
+kernel by local commutations and applies this notion to a map taking
+values in lax combinatorial proofs. Locality there excludes copying
+or deleting whole branches. Our list of 24 schemes in
+\cref{app:permutations} applies to $\LKs$, where every link survives.
+For $\LKw$ and $\LK$ we take the strict map. The two maps distinguish
+different pairs of proofs, as $U,V$ in \cref{fig:dead} demonstrate.
+The marked presentation of the strict kernel leaves the question
+for the lax map with weakening open.
+
+Hughes's ten-vertex example (\cref{ex:ten}) lies outside the image
+of the sequent calculus. The homomorphism rule extends that calculus
+to reach all combinatorial proofs. For the original rules the join
+test describes the image. For the passage from lax to strict proofs,
+compare \cite[Prop.~7.2]{HughesInvariants} with \cref{thm:garbage}.
+
+Theorems~6.3 and~6.4 of~\cite{HughesInvariants} concern termination.
+The observation between them permits postponing collection to the
+end. Equality of the sets of results under different policies is a
+further question. In \cref{sec:twice}, late collection gives a
+six-link result that early collection cannot give.
+\Cref{thm:input-comparison} tests this dependence on individual inputs.
+
+\subsection{Carbone on separated proofs}\label{sec:carbone}
+
+Carbone~\cite[Def.~10, Thm.~11, pp.~505--506]{Carbone} calls a
+combinatorial proof \emph{separated} if the images of the two
+members of each link are nonadjacent in the target. Equivalently
+they never lie on opposite sides of a conjunction. Two distinct
+questions about this condition occur in the paper.
+
+\paragraph{Preserving the graph.}
+Item~2 on p.~508 asserts surjectivity of the map from separated
+sequent proofs to separated combinatorial proofs. The source
+itself distinguishes Figures~5 and~6 in item~1. In the numbering of
+Figure~5, delete vertex $4$ temporarily. The remaining unprimed
+vertices span the two edges $\{5,2\}$ and $\{3,1\}$. Vertex $4$
+is joined to all four.
+The displayed proof in Figure~6 gives the two further edges
+$\{1,5\}$ and $\{2,3\}$. A discrepancy for one proposed preimage
+alone would leave open another preimage. The join test rules out
+\emph{every} preimage. Over the outer conjunction the four vertices
+in question are divided into sides $\{5,3\}$ and $\{2,1,4\}$.
+The component is connected through $4$ and lacks the two indicated
+cross edges. This is the obstruction of \cref{ex:ten}, with three
+separate occurrences of $\nt q$. It already excludes the full
+$\LK$ image with $\Mix$.
+
+\paragraph{Preserving just the links.}
+The correspondence in Theorem~11, items~1--4, suggests asking
+whether one can prescribe the axiom links of a \emph{given} separated
+proof while allowing the edges to change. This is stronger than a
+bare equivalence of existence for a formula. The next example tests
+the prescribed links. It leaves the bare existence question untouched.
+The geometrical recognition question on p.~508 also depends on the
+data supplied. \Cref{thm:image,thm:cost} give a polynomial test when
+the whole combinatorial proof is supplied.
+
+\begin{example}
+\label{ex:links}
+\Cref{fig:links} shows a separated combinatorial proof. It is the graph of \cref{ex:brackets} over the second sequent, except that the links $1$ and $4$ now end in the
+additional formula $\nt p\wedge\nt q$. No proof in $\LK$ has these links, whatever its edges are. For suppose that a combinatorial proof with the same links passes the join
+test. Only one vertex lies over $r$. So the vertices over $q\wedge r$ form one component, and so do the vertices over $p\wedge(q\wedge r)$. Hence vertex $1$ over $p$
+and vertex $4$ over $q$ are adjacent. The two vertices over $\nt p\wedge\nt q$ are adjacent as well. Then the links $1$ and $4$ induce a perfect matching, and the
+colouring is not nice. In terms of sequent proofs, two different $\wedge$-rules would have to separate the axioms $1$ and $4$.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1cm]
+\formularow{0}{0/p, .8/\wedge, 1.25/(, 1.6/q, 2.5/\wedge, 3.2/r, 3.55/), 3.75/{,}, 4.6/\nt p, 4.9/{,}, 5.8/\nt q, 6.1/{,}, 7/\nt r, 7.3/{,}, 8.2/\nt p, 9/\wedge, 9.8/\nt q}
+\node[t1] (p1) at (0,.85) {1};
+\node[t2] (p2) at (0,1.75) {2};
+\node[t3] (q3) at (1.6,.85) {3};
+\node[t4] (q4) at (1.6,1.75) {4};
+\node[t5] (r5) at (3.2,1.3) {5};
+\node[t2] at (4.6,.85) {2};
+\node[t3] at (5.8,.85) {3};
+\node[t5] at (7,.85) {5};
+\node[t1] (P) at (8.2,.85) {1};
+\node[t4] (Q) at (9.8,.85) {4};
+\draw[ed] (p1) -- (q3);
+\draw[ed] (p2) -- (q4);
+\draw[ed] (q3) -- (r5);
+\draw[ed] (q4) -- (r5);
+\draw[ed] (p2) to[bend left=38] (r5);
+\draw[ed] (p1) to[bend right=38] (r5);
+\draw[ed] (P) -- (Q);
+\end{tikzpicture}
+\caption{A separated combinatorial proof whose links come from no sequent proof.}
+\label{fig:links}
+\end{figure}
+
+
+The soundness argument in \cite[Cor.~13]{Carbone} uses the construction.
+The argument in \cref{sec:soundness} proves soundness directly.
+
+\subsection{McKinley on expansion nets}\label{sec:mckinley}
+
+If two $\LKs$ derivations yield the same expansion net, they yield
+the same combinatorial proof. McKinley~\cite[\S5.1.2, p.~27]{McKinley}
+gives this implication and suggests the converse.
+\Cref{thm:star} gives the converse. To recognize the image on
+the graph one also needs \cref{thm:image}(a). On the expansion
+forests in question the correctness test agrees with niceness of the
+colouring. This gives a way back to a derivation once every root is
+hit and the join test holds.
+
+\paragraph{Closure under Hughes's procedure.}
+In \cite[\S4.3.2, p.~16]{McKinley} the suggested subclass of
+combinatorial proofs obtained from sequent proofs is said to
+be unstable under Hughes's procedure. The following distinction
+depends on which sequent proofs are allowed.
+
+\begin{theorem}
+\label{thm:mckinleyclaim}
+For Hughes's cut elimination the following holds.
+\begin{enumerate}[label=(\alph*)]
+\item If two combinatorial proofs pass the join test, then every result of Hughes's cut elimination passes it as well, for every
+  order of the steps and every time of garbage collection. So Hughes's procedure does not lead out of the class of combinatorial proofs that come from
+  $\LK$ or $\LKw$ with $\Mix$.
+\item There are two proofs in $\LK$ without $\Mix$ such that every result of Hughes's procedure for a cut between them needs $\Mix$, while the
+  results of the procedure in \cref{sec:cut} do not.
+\end{enumerate}
+\end{theorem}
+
+
+Thus the reading of the claim with the full $\LK$ image and $\Mix$
+is refuted by (a), while removing $\Mix$ gives the obstruction in (b).
+For $\LKs$ there is an additional requirement. Every root must be
+hit. This condition can be lost under cut elimination, as
+\cref{thm:closed}(b) illustrates. McKinley's own cut elimination
+theorem allows roots to disappear. Preservation of the join test
+alone would not imply preservation of the $\LKs$ image over the
+unchanged conclusion.
+
+An example for (b) is a cut in which both inputs prove their context without using the cut formula. Hughes's procedure keeps both
+proofs and puts them side by side. If the conclusion contains no conjunction, this needs $\Mix$ by \cref{thm:image}(d).
+
+\paragraph{Cut elimination for expansion nets.} McKinley's reductions copy a subnet, preferably the smallest one that contains a given
+root (its \emph{kingdom}). The formalization confirms the main statements. The basic reductions preserve correctness, a minimal cut can be eliminated inside its kingdom, and the
+strategy ends with a net without cuts. The resulting relation differs from that of \cref{sec:cut}, and neither contains the other.
+
+\begin{theorem}
+\label{thm:incomparable}
+The results of McKinley's reductions and those of the procedure in \cref{sec:cut} differ in both directions.
+\begin{enumerate}[label=(\alph*)]
+\item There is a cut between two proofs in $\LKs$ without $\Mix$ for which McKinley's reductions reach a net whose combinatorial proof is no result of
+  the procedure in \cref{sec:cut}.
+\item For the cut in \cref{thm:two}, one of the two results is not reached by McKinley's reductions, whichever subnets are copied.
+\end{enumerate}
+\end{theorem}
+
+In (a) the reason is that a kingdom can be smaller than the whole subproof that Gentzen's reduction copies. In (b) the reason is that McKinley's reductions
+always copy the same side.
+
+\paragraph{Checking the running example.}
+The following comparison concerns Example~15 of
+\cite[pp.~41, 44--45, 47]{McKinley} in the cited preprint.
+On p.~44 the shaded wires $o,n,m$ are to be copied. Proposition~58
+requires a subnet. A path from $o$ to $m$ through the outer
+conjunction of the context forces the additional wire $z$ into
+that subnet. On p.~45 the first displayed intermediate net has
+a switching cycle. From $o_1$ follow the outer conjunction to
+$m_0$, cross the first cut to $w$, pass through
+$\nt q\wedge\nt q$ to $v$, and cross the second cut back to $o_1$.
+
+There is a separate issue about reachability. The five-link net at
+the top of p.~47 is correct in isolation. It cannot be obtained
+from the displayed inputs by the reductions, even allowing other
+subnets and orders. All cut-free results form one class with six
+links. This is also the unique class for \cref{sec:cut}.
+\Cref{app:names} lists the checks on the example separately from
+those for the general results of Propositions~56--59, Lemma~60
+and Theorem~61.
+
+\subsection{Acclavio and Stra{\ss}burger on the calculus \texorpdfstring{$\Gthree$}{G3p}}
+\label{sec:g3p}
+
+Figure~3 of~\cite{AcclavioStrassburger} gives the following rules of
+$\Gthree$~\cite{TroelstraSchwichtenberg}.
+\[
+\rul{\ax}{\vphantom{\Gamma}}{A,\ \nt A,\ \Gamma}\qquad\qquad
+\rul{\vee}{A,\ B,\ \Gamma}{A\vee B,\ \Gamma}\qquad\qquad
+\rul{\wedge}{A,\ \Gamma\qquad B,\ \Gamma}{A\wedge B,\ \Gamma}.
+\]
+We use the translation through $\LK$ described after Theorem~3.2
+and in Remark~3.3 of~\cite{AcclavioStrassburger}. A shared context
+is implemented by contracting the two copies, and an axiom context
+by weakening. The authors' $B$-edges are our links. The edges counted
+in \cref{ex:medial} below are the edges of the source cograph, a
+different part of the data. No link in the example is removed by
+collection.
+
+Theorem~3.4 of that paper asserts invariance under the permutations
+in its Figure~5. We test the last permutation there, which exchanges
+the order of two conjunction rules and changes which rule occurs
+twice.
+\begin{equation}
+\label{eq:andand}
+\dfrac{\dfrac{A,C,\Gamma\quad A,D,\Gamma}{A,\,C\wedge D,\,\Gamma}\quad
+       \dfrac{B,C,\Gamma\quad B,D,\Gamma}{B,\,C\wedge D,\,\Gamma}}
+      {A\wedge B,\,C\wedge D,\,\Gamma}
+\quad\sim\quad
+\dfrac{\dfrac{A,C,\Gamma\quad B,C,\Gamma}{A\wedge B,\,C,\,\Gamma}\quad
+       \dfrac{A,D,\Gamma\quad B,D,\Gamma}{A\wedge B,\,D,\,\Gamma}}
+      {A\wedge B,\,C\wedge D,\,\Gamma}
+\end{equation}
+
+\begin{example}
+\label{ex:medial}
+Take literals $a,b,c,d$ for $A,B,C,D$, and let $\Gamma$ consist of
+$\nt a\wedge\nt c,\ \nt a\wedge\nt d,\ \nt b\wedge\nt c,\ \nt b\wedge\nt d$. Each of the four sequents at the top
+of~\eqref{eq:andand} has a proof with two axioms. For $a,c,\Gamma$ use a conjunction rule on $\nt a\wedge\nt c$,
+taking the axioms on $a$ and $c$ with the remaining context. So both sides are complete derivations with eight axioms, in which nothing is useless. On the left
+there is one rule for $a\wedge b$ and two rules for $c\wedge d$. The combinatorial proof has four edges over $a\wedge b$ and two edges over $c\wedge d$.
+On the right it is the other way round (\cref{fig:medial}). So the two combinatorial proofs are not isomorphic.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{m/.style={tok,fill=ka}}
+\begin{scope}
+\formularow{0}{0/a, .75/\wedge, 1.5/b, 1.9/{,}, 3/c, 3.75/\wedge, 4.5/d}
+\node[m] (a1) at (0,.8) {1}; \node[m] (a2) at (0,1.65) {2};
+\node[m] (b1) at (1.5,.8) {3}; \node[m] (b2) at (1.5,1.65) {4};
+\node[m] (c1) at (3,.8) {5}; \node[m] (c2) at (3,1.65) {6};
+\node[m] (d1) at (4.5,.8) {7}; \node[m] (d2) at (4.5,1.65) {8};
+\foreach \i in {a1,a2} \foreach \j in {b1,b2} \draw[ed] (\i) -- (\j);
+\draw[ed] (c1) -- (d1); \draw[ed] (c2) -- (d2);
+\end{scope}
+\begin{scope}[xshift=7.2cm]
+\formularow{0}{0/a, .75/\wedge, 1.5/b, 1.9/{,}, 3/c, 3.75/\wedge, 4.5/d}
+\node[m] (a1) at (0,.8) {1}; \node[m] (a2) at (0,1.65) {2};
+\node[m] (b1) at (1.5,.8) {3}; \node[m] (b2) at (1.5,1.65) {4};
+\node[m] (c1) at (3,.8) {5}; \node[m] (c2) at (3,1.65) {6};
+\node[m] (d1) at (4.5,.8) {7}; \node[m] (d2) at (4.5,1.65) {8};
+\foreach \i in {c1,c2} \foreach \j in {d1,d2} \draw[ed] (\i) -- (\j);
+\draw[ed] (a1) -- (b1); \draw[ed] (a2) -- (b2);
+\end{scope}
+\end{tikzpicture}
+\caption{The two sides of~\eqref{eq:andand} in \cref{ex:medial}, restricted to $a\wedge b$ and $c\wedge d$. Here the numbers only name the
+vertices. The partners of the eight vertices lie over $\Gamma$ and are omitted.}
+\label{fig:medial}
+\end{figure}
+
+The links are the same on both sides. Over $a\wedge b$ the left
+drawing has the complete bipartite graph on two pairs, while the
+right drawing has two disjoint edges. Over $c\wedge d$ the change
+goes the other way. This exchange is known as \emph{medial}.
+
+One can also ask the converse of Theorem~3.4, which the source does not assert. It fails for a different reason. In the sequent
+$x\wedge y,\ \nt x\wedge(a\vee\nt a),\ \nt y$ one can decompose either conjunction first. The two derivations have the same
+combinatorial proof, with edges $x-y$, $\nt x-a$ and $\nt x-\nt a$, but no permutation of Figure 5 applies to the two $\wedge$-rules.
+
+To state the correct version, consider derivations with axioms on literals. The $\vee$-rules leave no trace in the combinatorial proof, so we compare derivations by their
+\emph{$\wedge$-skeletons}, the trees of $\wedge$-rules and axioms that remain when the $\vee$-rules are omitted. Call a derivation \emph{relevant} if for each $\wedge$-rule on $A\wedge B$ some axiom above
+the left premise uses a literal of $A$ and some axiom above the right premise uses a literal of $B$. Then no part of it is useless. An \emph{independent rotation} exchanges two neighbouring $\wedge$-rules
+without copying a premise. One orientation is
+\[
+\wedge_{F}\bigl(\wedge_{G}(\delta_1,\delta_2),\ \delta_3\bigr)
+\quad\longleftrightarrow\quad
+\wedge_{G}\bigl(\wedge_{F}(\delta_1,\delta_3),\ \delta_2\bigr).
+\]
+It is allowed if $\delta_2$ does not use $F$ and $\delta_3$ does not use $G$, and similarly for the three mirror images.
+
+\begin{theorem}
+\label{thm:g3p}
+Consider $\Gthree$ with axioms on literals.
+\begin{enumerate}[label=(\alph*)]
+\item If both sides of~\eqref{eq:andand} are relevant derivations, then their combinatorial proofs are never isomorphic.
+\item There are two relevant derivations with isomorphic combinatorial proofs that are not equivalent modulo the permutations in Figure 5 of~\cite{AcclavioStrassburger}.
+\item Two relevant derivations of the same sequent have isomorphic combinatorial proofs if and only if a sequence of independent rotations, through skeletons of relevant derivations,
+  transforms the $\wedge$-skeleton of one into that of the other.
+\item Two derivations of the same sequent have the same $\wedge$-skeleton if and only if they are related by the permutations in Figure 5 that involve an $\vee$-rule and by the insertion or
+  removal of $\vee$-rules whose formula no axiom uses.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Idea of the proof of (c)]
+Associate with each $\wedge$-rule its formula and the set of axioms above it that use this formula. For relevant derivations, the set of these pairs can be read off the
+combinatorial proof, and conversely it determines the edges. Independent rotations do not change it. Now let two derivations have the same set of
+pairs. By a connectivity argument, the last rule of the first derivation can be moved downwards in the second one by independent rotations until
+it is the last rule there too. Then one continues with the premises.
+\end{proof}
+
+A derivation in $\Gthree$ that is not relevant contains useless parts, and the translation removes them, as in the case of $\LK$. If the result does not need
+$\Mix$, then it is the combinatorial proof of a relevant derivation, to which the theorem applies. For arbitrary derivations there is again no finite complete set of sound
+local schemes, as in \cref{thm:nofinite}. (Both statements are formalized.)
+
+The argument for Theorem~3.4 in~\cite{AcclavioStrassburger} invokes
+a result about tableaux (Theorem~4.8). Our comparison is confined to the displayed
+sequent rules. We draw no conclusion here about tableaux or resolution.
+For $\LK$ the authors also point out the difficulty caused by
+duplication and deletion. The marked moves of \cref{sec:kernel}
+permit deletion of useless parts in bounded steps. None duplicates
+an arbitrary subproof.
+
+\subsection{Proof identity in other systems}\label{sec:identity}
+
+\paragraph{The choice of equivalence.}
+Stra{\ss}burger~\cite{StrassburgerProblem} proposes combinatorial
+proofs as a criterion of identity. \Cref{thm:unified} characterizes
+that choice for the present calculi. For example it identifies
+$U$ and $V$ in \cref{fig:dead} and distinguishes the two sides
+of \eqref{eq:andand} in \cref{ex:medial}. The complexity of an
+equivalence given by permutations depends on the system. In
+multiplicative linear logic with units the problem is
+$\mathsf{PSPACE}$-complete~\cite{HeijltjesHouston}.
+
+\paragraph{Intuitionistic combinatorial proofs.}
+Heijltjes, Hughes and Stra{\ss}burger~\cite[Thm.~53]{HHSIntuitionistic}
+characterize proof identity by local equivalence and excising.
+Excising removes a subproof made useless by weakening. Their
+equivalence allows isomorphisms of formulas. Here \cref{thm:garbage}
+keeps the sequent fixed, and \cref{thm:marked} implements the
+deletion by bounded moves. Whether this can be done for excising
+remains a question.
+
+In their work on normalization the same authors discuss the
+prospect of weak normalization for trees of classical proofs
+connected by cuts~\cite[p.~19:17]{HHSNormalization}.
+\Cref{thm:termination} proves weak normalization and failure of
+strong normalization for the reductions of \cref{sec:cut}. Our
+nodes come from sequent proofs. Extending the result to arbitrary
+combinatorial proofs would require specifying reductions there too.
+
+\paragraph{Related representations.}
+Stra{\ss}burger's combinatorial flows~\cite{StrassburgerFlows}
+incorporate cuts and substitutions. First-order combinatorial
+proofs~\cite{HughesFirstOrder,HSWFirstOrder} and translations from
+deep inference~\cite{RalphStrassburger,HSWFirstOrder} address other
+choices of syntax. Our image test concerns propositional sequents.
+Massaioli's invariant~\cite{Massaioli} uses branch information on
+axiom connections. Here multiplicities of links and the edges of
+the source graph are both observable. Other approaches to proof
+identity include categorical models and classical proof
+nets~\cite{Dosen,FuhrmannPym,LamarcheStrassburger,GirardClassical,Robinson}.
+
+\paragraph{Linear logic.}
+For comparisons with canonical representations in fragments of linear
+logic see~\cite{GirardLinear,DanosRegnier}, the witness nets
+of~\cite[Thm.~8]{HHSAdditive} and the intuitionistic multiplicative
+case of~\cite{AHHIMLL}. Observational full completeness in Chu
+spaces~\cite{DHPPChu} concerns a semantic representation.
+
+\paragraph{Minimal calculi.}
+Hughes~\cite[Prop.~4 of the preprint]{HughesMinimal} distinguishes
+formula completeness from sequent completeness for both the
+positive calculus $Pp$ and the minimal calculus $Mp$. It is $Pp$
+that uses split conjunction, the two one-sided introductions of
+disjunction and contraction. The minimal calculus has a blended
+conjunction rule. \Cref{thm:provability} gives the analogous
+distinction for $\LKs$.

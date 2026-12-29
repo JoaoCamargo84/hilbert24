@@ -1,0 +1,218 @@
+\section{Names in the Lean development}
+\label{app:names}
+
+The table gives the Lean declaration for each numbered statement and for some of the remarks and examples. Names that do not start with \lean{PWS} have to be
+prefixed by \lean{PWS.LKStar.} The last column gives the module, that is, the file in the folder \lean{ProofsWithoutSyntax}.
+
+{\fontsize{9pt}{10.45pt}\selectfont
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{5.9cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+Statement & Part & Declaration & Module\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{4}{@{}l}{\textit{\Cref{sec:cps,sec:calculi}}}\\*[1pt]
+\Cref{ex:peirce} &  & \leanname{PWS.peirceProof} & \leanname{Example}\\
+\Cref{thm:hughes} & formulas & \leanname{PWS.combinatorial_soundness_and_completeness} & \leanname{Main}\\
+ & sequents & \leanname{Unified.hughes} & \leanname{LKStarG10Correct}\\
+\Cref{lem:clause} &  & \leanname{PWS.exists_colourClass_subset_of_isClause} & \leanname{Soundness}\\
+\Cref{lem:preimage} &  & \leanname{PWS.isClause_preimage} & \leanname{Soundness}\\
+\Cref{def:hub} & largest closed set & \leanname{Weak.hub_greatest} & \leanname{LKStarWHub}\\
+\Cref{thm:cp} & $\LK$ & \leanname{Weak.Full.toCombinatorialProof} & \leanname{LKStarFHub}\\
+ & $\LKs$ & \leanname{proofGraph_skew}\newline \leanname{proofGraph_nice} & \leanname{LKStarAnnals}\\
+\addlinespace[4pt]
+\multicolumn{4}{@{}l}{\textit{\Cref{sec:kernel}}}\\*[1pt]
+\Cref{thm:star} & (a), (b) & \leanname{annalsIso_iff_netIso} & \leanname{LKStarAnnals}\\
+ & (a), (c) & \leanname{Perm.annalsIso_iff_permEq} & \leanname{LKStarCanon}\\
+\Cref{thm:garbage} & (a) & \leanname{Weak.theoremA} & \leanname{LKStarWPadding}\\
+ & (b) & \leanname{Weak.annalsIso_iff_excEq} & \leanname{LKStarWAnnals}\\
+\Cref{ex:marks} & the path & \leanname{Weak.Marked.derive_o5R} & \leanname{LKStarMMove}\\
+\Cref{thm:marked} & $\LKw$ & \leanname{Weak.Marked.annalsIso_iff_markedEq} & \leanname{LKStarMCanon}\\
+ & $\LK$ & \leanname{Weak.Full.annalsIso_iff_markedEq} & \leanname{LKStarFCanon}\\
+\Cref{prop:fivenodes} &  & \leanname{MixFree.Obstruction.five_node_pair} & \leanname{LKStarWMixFree}\\
+\Cref{thm:mixfree} & $\LKw$ & \leanname{Weak.Marked.annalsIso_iff_mfPath} & \leanname{LKStarMFCanon}\\
+ & $\LK$ & \leanname{Weak.Full.annalsIso_iff_mfPath} & \leanname{LKStarFCanon}\\
+ & $P$ and $Q$ & \leanname{Weak.Marked.Tests.five_swap} & \leanname{LKStarMFExamples}\\
+\addlinespace[4pt]
+\multicolumn{4}{@{}l}{\textit{\Cref{sec:image}}}\\*[1pt]
+\Cref{thm:image} & (a) & \leanname{Image.strong_image_iff} & \leanname{LKStarG6Image}\\
+ & (a), lists & \leanname{Image.list_image_iff} & \leanname{LKStarG6Listed}\\
+ & (b) & \leanname{Image.strong_image_mixes_iff}\newline \leanname{Image.list_image_mixes_iff} & \leanname{LKStarG6MFBalance}\\
+ & (c) & \leanname{Image.weak_image_iff}\newline \leanname{Image.full_image_iff} & \leanname{LKStarG6Image}\\
+ & (d) & \leanname{Image.weak_image_mixfree_iff}\newline \leanname{Image.full_image_mixfree_iff} & \leanname{LKStarG6MFEliminate}\\
+\Cref{ex:brackets} &  & \leanname{Image.Examples.left_realized}\newline \leanname{Image.Examples.right_rejected} & \leanname{LKStarG6Brackets}\\
+\Cref{ex:ten} & first sequent & \leanname{Hughes.Figure.no_sequent_proof} & \leanname{LKStarMcKinleyFigure}\\
+\Cref{lem:bridge} &  & \leanname{Ports.matching_split} & \leanname{LKStarG6Match}\\
+\Cref{thm:cost} &  & \leanname{Image.Cost.joinTest_cost}\newline \leanname{Image.Cost.joinTest_numbers} & \leanname{LKStarG6Cost}\\
+ & for lists & \leanname{Image.Cost.joinTest_listed} & \leanname{LKStarG6Cost}\\
+\addlinespace[4pt]
+\multicolumn{4}{@{}l}{\textit{\Cref{sec:unified}}}\\*[1pt]
+\Cref{thm:unified} & the bijection & \leanname{Unified.System.classes} & \leanname{LKStarG10Quotient}\\
+ & one theorem for each calculus & \leanname{Unified.star_identity}\newline \leanname{Unified.starMixes_identity}\newline \leanname{Unified.unweakened_identity}\newline \leanname{Unified.weak_identity}\newline \leanname{Unified.weakFree_identity}\newline \leanname{Unified.full_identity}\newline \leanname{Unified.fullFree_identity} & \leanname{LKStarG10Entry}\\
+ &  & \leanname{Unified.unweakenedFree_identity} & \leanname{LKStarG10Normal}\\
+\Cref{cor:maps} &  & \leanname{Unified.weak_from_strong}\newline \leanname{Unified.weakFullEquiv} & \leanname{LKStarG10Free}\\
+\Cref{thm:units} &  & \leanname{Units.Unified.star_identity}\newline \leanname{Units.Unified.starMixes_identity}\newline \leanname{Units.Unified.weak_identity}\newline \leanname{Units.Unified.weakFree_identity}\newline \leanname{Units.Unified.full_identity}\newline \leanname{Units.Unified.fullFree_identity} & \leanname{LKStarG10Entry}\\
+ & contraction on $\top$ & \leanname{Units.Unified.strong_identity}\newline \leanname{Units.Unified.strongMixes_identity} & \leanname{LKStarG10Entry}\\
+\Cref{sec:constants} & vertices for $\top$ & \leanname{Units.Examples.sizes}\newline \leanname{Units.Examples.naive_not_skew} & \leanname{LKStarUnitExample}\\
+ & sequents without constants & \leanname{Units.UnitFree.permEq_iff} & \leanname{LKStarUnitConservative}\\
+\Cref{thm:provability} & (a) & \leanname{Unified.paper_iff}\newline \leanname{Unified.paper_free_iff}\newline \leanname{Unified.weak_iff}\newline \leanname{Unified.weak_free_iff} & \leanname{LKStarG10Correct}\\
+ & (b), (c) & \leanname{Unified.star_formula}\newline \leanname{Unified.star_incomplete} & \leanname{LKStarG10Correct}\\
+ & with constants & \leanname{Units.Unified.paper_iff}\newline \leanname{Units.Unified.paper_free_iff}\newline \leanname{Units.Unified.weak_iff}\newline \leanname{Units.Unified.weak_free_iff}\newline \leanname{Units.Unified.star_formula} & \leanname{LKStarG10UnitCorrect}\\
+\addlinespace[4pt]
+\multicolumn{4}{@{}l}{\textit{\Cref{sec:locality}}}\\*[1pt]
+\Cref{thm:nofinite} &  & \leanname{Weak.Full.free_incomplete} & \leanname{LKStarN2MixFree}\\
+ & the two proofs & \leanname{Weak.Full.theoremNDE_finite} & \leanname{LKStarN2Schemes}\\
+\Cref{thm:finite} & (a) & \leanname{Syn.linear_presents}\newline \leanname{Syn.linear_bounded}\newline \leanname{Syn.linear_starFree}\newline \leanname{Syn.linear_linear} & \leanname{LKStarG9Family}\\
+ & (b) & \leanname{Syn.raw_presentation} & \leanname{LKStarG9RawSchemes}\\
+ & (c) & \leanname{G12.c4} & \leanname{LKStarG12Local}\\
+\Cref{tab:finite} & row 1 & \leanname{Units.Structural.Weak.Marked.annalsIso_iff_markedEq} & \leanname{LKStarUnitDMCanon}\\
+ & row 1 & \leanname{Units.Structural.Weak.Marked.annalsIso_iff_mfPath} & \leanname{LKStarUnitMFCanon}\\
+ & row 1 & \leanname{Units.Structural.Weak.Full.annalsIso_iff_markedEq} & \leanname{LKStarUnitDFCanon}\\
+ & row 1 & \leanname{Units.Structural.Weak.Full.annalsIso_iff_mfPath} & \leanname{LKStarUnitMFFull}\\
+ & row 2 & \leanname{Syn.mixless_free_presents} & \leanname{LKStarFreeMFFamily}\\
+ & row 2 & \leanname{Units.Structural.Syn.not_presents}\newline \leanname{Units.Structural.Syn.not_free_presents} & \leanname{LKStarUnitTruthBound}\\
+ & row 3 & \leanname{Units.Structural.Syn.Top.linear_presents}\newline \leanname{Units.Structural.Syn.Top.mixless_free_presents} & \leanname{LKStarG11TopFamily}\\
+ & row 4 & \leanname{Weak.Full.mixfree_incomplete} & \leanname{LKStarN2MixFree}\\
+ & row 4 & \leanname{Units.Structural.FromFree.units_incomplete}\newline \leanname{Units.Structural.FromFree.units_free_incomplete} & \leanname{LKStarUnitSchemesPull}\\
+ & row 5 & \leanname{Syn.mixless_raw_presentation} & \leanname{LKStarRawMFFamily}\\
+ & row 5 & \leanname{Units.Structural.Syn.raw_presentation}\newline \leanname{Units.Structural.Syn.raw_mixfree_presentation} & \leanname{LKStarUnitRawFamily}\\
+\Cref{thm:minimal} & (a) & \leanname{G12.c3}\newline \leanname{G12.c3_part} & \leanname{LKStarG12Part}\\
+ & (b) & \leanname{Syn.small_free_presents} & \leanname{LKStarG11SmallFamily}\\
+ & (b) & \leanname{Syn.Need.small_irredundant} & \leanname{LKStarG11LiveMark}\\
+ & (c) & \leanname{Syn.raw_answer}\newline \leanname{Syn.slim_irredundant} & \leanname{LKStarG11RawSlim}\\
+ & (c) & \leanname{Units.Structural.Syn.raw_answer}\newline \leanname{Units.Structural.Syn.slim_irredundant} & \leanname{LKStarG11UnitSlim}\\
+Minima & (a) & \leanname{G13.Trim.linear_least} & \leanname{LKStarG13TrimFamily}\\
+ & (b) & \leanname{Syn.mixless_least} & \leanname{LKStarG13TinyFamily}\\
+ & constants & \leanname{Units.Structural.G13.Fam.linear_least}\newline \leanname{Units.Structural.G13.Fam.mixless_least} & \leanname{LKStarG13UnitLeast}\\
+ & exchange & \leanname{Syn.raw_eight}\newline \leanname{Syn.raw_ten}\newline \leanname{Units.Structural.Syn.raw_twelve} & \leanname{LKStarG13Least}\\
+\Cref{thm:eight} &  & \leanname{Weak.Full.theoremL'_F} & \leanname{LKStarFLPrime}\\
+ & none can be omitted & \leanname{G12.c1} & \leanname{LKStarG12Moves}\\
+\addlinespace[4pt]
+\multicolumn{4}{@{}l}{\textit{\Cref{sec:cut}}}\\*[1pt]
+\Cref{thm:onecut} & (a), (b) & \leanname{Compound.elimination} & \leanname{LKStarCompoundImage}\\
+ & (c), literals & \leanname{Compound.reduce_congr}\newline \leanname{Compound.literal_total} & \leanname{LKStarCompoundReduce}\\
+ & compound formulas & \leanname{Mend.reduce_defined} & \leanname{LKStarMendTotal}\\
+\Cref{thm:gentzen} &  & \leanname{Unified.Cut.agrees}\newline \leanname{Unified.Cut.classes} & \leanname{LKStarG10Cut}\\
+\Cref{thm:two} &  & \leanname{Atomic.Grid.orientations_distinct}\newline \leanname{Atomic.Grid.counts} & \leanname{LKStarCutGrid}\\
+ & symmetric version & \leanname{Atomic.Grid.symmetric_not_nice} & \leanname{LKStarCutExample}\\
+\Cref{thm:derivations} & (a) to (d) & \leanname{Unified.Fixed.nonempty}\newline \leanname{Unified.Fixed.schedule_free}\newline \leanname{Unified.Fixed.classes}\newline \leanname{Unified.Fixed.cutfree} & \leanname{LKStarG10Cut}\\
+\Cref{thm:order} &  & \leanname{CutTree.Example.class_counts}\newline \leanname{CutTree.Example.proper_subset} & \leanname{LKStarTreeClasses}\\
+ & the table & \leanname{CutTree.Example.ef_table}\newline \leanname{CutTree.Example.fe_table} & \leanname{LKStarTreeOrder}\\
+\Cref{thm:laws} & (a) & \leanname{G12.b1_weakening}\newline \leanname{G12.b1_contraction}\newline \leanname{G12.b1_or} & \leanname{LKStarG12Side}\\
+ & (b) & \leanname{Derivation.Mixing.no_common}\newline \leanname{Derivation.Joining.no_common} & \leanname{LKStarDerivationLaws}\\
+\Cref{thm:termination} & (a) & \leanname{Unified.termination} & \leanname{LKStarG10Normal}\\
+ & (b), (c) & \leanname{Derivation.finite_maximal}\newline \leanname{Derivation.diverges} & \leanname{LKStarDerivationPaths}\\
+\Cref{thm:closed} & (a) & \leanname{Unified.Cut.closed} & \leanname{LKStarG10Cut}\\
+ & (a), without $\vee_0,\vee_1$ & \leanname{Unweakened.cut_elimination_mix}\newline \leanname{Unweakened.cut_elimination} & \leanname{LKStarUnweakenedTree}\\
+ & (b), (c) & \leanname{Unified.strong_not_closed}\newline \leanname{Unified.free_not_closed} & \leanname{LKStarG10Normal}\\
+Remark on constants & results exist & \leanname{Units.Structural.Compound.elimination} & \leanname{LKStarUnitECompoundImage}\\
+ &  & \leanname{Units.Unified.Fixed.classes}\newline \leanname{Units.Unified.Fixed.schedule_free}\newline \leanname{Units.Unified.termination} & \leanname{LKStarG10UnitCut}\\
+ & four and two results & \leanname{Units.Structural.CutTree.Free.full_order}\newline \leanname{Units.Structural.CutTree.Free.weak_order} & \leanname{LKStarUnitETreeOrder}\\
+ & single steps & \leanname{Units.Structural.Derivation.finite_maximal}\newline \leanname{Units.Structural.Derivation.diverges} & \leanname{LKStarDerivationUnitPaths}\\
+ & two vertices over $\top$ & \leanname{Units.Structural.Compound.collapse_first} & \leanname{LKStarUnitECollapseFirst}\\
+ & cut against an axiom & \leanname{Atomic.left_identity}\newline \leanname{Atomic.right_identity} & \leanname{LKStarCutIdentity}\\
+ & the same for $\top$ & \leanname{Units.Structural.Gentzen.identity_fails} & \leanname{LKStarUnitEGentzenConstant}\\
+\addlinespace[4pt]
+\multicolumn{4}{@{}l}{\textit{\Cref{sec:comparison}}}\\*[1pt]
+\Cref{thm:hughescut} & (a) & \leanname{Hughes.terminates} & \leanname{LKStarHughesState}\\
+ & (a) & \leanname{Hughes.Cut.measure} & \leanname{LKStarHughesMeasure}\\
+ & (b), (d) & \leanname{Hughes.agreement}\newline \leanname{Hughes.timing_iff} & \leanname{LKStarHughesCompare}\\
+ & (b) & \leanname{Hughes.mixfree_agreement} & \leanname{LKStarHughesMixFree}\\
+ & (c) & \leanname{Hughes.compound_apart} & \leanname{LKStarHughesEvery}\\
+ & (d) & \leanname{Hughes.time_one}\newline \leanname{Hughes.time_unused} & \leanname{LKStarG11CutTime}\\
+ & (d) & \leanname{Hughes.Examples.delay} & \leanname{LKStarHughesDelay}\\
+ & (d) & \leanname{Hughes.time_used} & \leanname{LKStarG11CutCalm}\\
+Single uses & sufficiency & \leanname{Hughes.clean_agrees} & \leanname{LKStarAgreementCriterion}\\
+ & & \leanname{Hughes.ordered_contact} & \leanname{LKStarAgreementOrdered}\\
+ & necessity & \leanname{G12.a1}\newline \leanname{G12.a2} & \leanname{LKStarG12Shared}\\
+\Cref{thm:input-comparison} & (a) & \leanname{G12.a3} & \leanname{LKStarG12A3}\\
+ & (b) & \leanname{G12.a4} & \leanname{LKStarG12A4}\\
+ & (c) & \leanname{G12.a6} & \leanname{LKStarG12A6}\\
+\Cref{sec:twice} & results & \leanname{Hughes.Examples.twice_lists} & \leanname{LKStarHughesNamed}\\
+ & & \leanname{G12.Probes.twice_agreement} & \leanname{LKStarG12A3Examples}\\
+ & & \leanname{G12.Probes.twice_contact} & \leanname{LKStarG12A4Examples}\\
+ & rectangles & \leanname{G12.Probes.spectrum_iff} & \leanname{LKStarG12Spectrum}\\
+ & rankings & \leanname{G12.Fibres.saturates_iff} & \leanname{LKStarG12TimingWords}\\
+ & matching & \leanname{G12.Fibres.match_iff} & \leanname{LKStarG12PathCompare}\\
+ & Example C & \leanname{G12.Fibres.Linked.timing} & \leanname{LKStarG12TimingLinked}\\
+ & delay & \leanname{G12.Fibres.Delay.timing} & \leanname{LKStarG12TimingDelay}\\
+The 308 cuts & the list & \leanname{Hughes.Sample.sample_complete}\newline \leanname{Hughes.Sample.sample_apart} & \leanname{LKStarHughesExact}\\
+ & uniqueness & \leanname{Hughes.Sample.small_single} & \leanname{LKStarHughesExact}\\
+ & early collection & \leanname{Hughes.Sample.sample_counts}\newline \leanname{Hughes.Sample.sample_one} & \leanname{LKStarHughesCounts}\\
+ & late collection & \leanname{Hughes.Sample.late_never} & \leanname{LKStarG11CutCensus}\\
+ & timing & \leanname{Hughes.Sample.sample_timed} & \leanname{LKStarG11CutClock}\\
+ & agreement & \leanname{G12.Probes.sample_agreement}\newline \leanname{G12.Probes.small_agreement} & \leanname{LKStarG12A3Examples}\\
+ & contact & \leanname{G12.Probes.sample_contact}\newline \leanname{G12.Probes.small_contact} & \leanname{LKStarG12A4Examples}\\
+\addlinespace[4pt]
+\multicolumn{4}{@{}l}{\textit{\Cref{app:sources}}}\\*[1pt]
+\Cref{sec:carbone} & Carbone's Figure~5 & \leanname{Hughes.Carbone.Fig5.not_surjective} & \leanname{LKStarCarbone}\\
+\Cref{ex:links} &  & \leanname{Hughes.Carbone.Links.construction_fails} & \leanname{LKStarCarbone}\\
+\Cref{sec:mckinley} & correctness & \leanname{McKinley.correct_iff_nice}\newline \leanname{McKinley.correct_iff_annals}\newline \leanname{McKinley.theorem49} & \leanname{LKStarMcKinleyCorrect}\\
+ & Proposition 48 & \leanname{G12.a8} & \leanname{LKStarG12Hull}\\
+ & reductions & \leanname{McKinley.Step.good} & \leanname{LKStarMcKinleySteps}\\
+ & cut elimination & \leanname{McKinley.lemma60}\newline \leanname{McKinley.theorem61} & \leanname{LKStarMcKinleyLemma60}\\
+\Cref{thm:mckinleyclaim} & (a) & \leanname{Hughes.eliminate_joinOK} & \leanname{LKStarMcKinleyPreserve}\\
+ & (a) & \leanname{Hughes.eliminate_weak}\newline \leanname{Hughes.eliminate_full} & \leanname{LKStarMcKinleyClaim}\\
+ & (b) & \leanname{Hughes.Examples.claim_mixfree} & \leanname{LKStarMcKinleyClaim}\\
+\Cref{thm:incomparable} & (a) & \leanname{McKinley.Smaller.mckinley_not_g8b} & \leanname{LKStarMcKinleySmaller}\\
+ & (b) & \leanname{McKinley.Grid.g8b_not_mckinley} & \leanname{LKStarMcKinleyReach}\\
+Example 15 & subnet & \leanname{McKinley.Example15.shaded_not_subnet} & \leanname{LKStarMcKinleyExample15}\\
+ & cycle, result & \leanname{McKinley.Example15.page45_incorrect}\newline \leanname{McKinley.Example15.example15} & \leanname{LKStarMcKinleyExample15}\\
+ & six links & \leanname{McKinley.Example15.same_result} & \leanname{LKStarAgreementReached}\\
+\Cref{ex:medial} &  & \leanname{PWS.Converse.medial_counterexample} & \leanname{Converse}\\
+\Cref{thm:g3p} & (a) to (c) & \leanname{PWS.Converse.fig5_andAnd_not_cpIso}\newline \leanname{PWS.Converse.rotation_example}\newline \leanname{PWS.Converse.cpIso_iff_rotEq} & \leanname{Converse}\\
+ & (d) & \leanname{G12.G3p.d2} & \leanname{LKStarG12Disj}\\
+After the theorem & useless parts & \leanname{G12.G3p.d3} & \leanname{LKStarG12Rotate}\\
+ & no finite set & \leanname{G12.G3p.d1} & \leanname{LKStarG12Local3p}\\
+\addlinespace[4pt]
+\multicolumn{4}{@{}l}{\textit{\Cref{sec:formalization}}}\\*[1pt]
+Definitions shown &  & \leanname{PWS.IsSkewFibration}\newline \leanname{PWS.InducesMatching}\newline \leanname{PWS.IsNice} & \leanname{Basic}\\
+ &  & \leanname{Unified.Identity} & \leanname{LKStarG10Quotient}\\
+Copies of the context & not in general & \leanname{Opaque.Shift.conjecture_false} & \leanname{LKStarOpaqueApart}\\
+ & literals used once & \leanname{Opaque.shallow_once} & \leanname{LKStarAgreementShallow}\\
+\addlinespace[4pt]
+\multicolumn{4}{@{}l}{\textit{Partial results used in \cref{sec:open}}}\\*[1pt]
+Timing & maximum & \leanname{G12.Outer.maximal} & \leanname{LKStarG12Maximal}\\
+ & discrepancy & \leanname{G12.Outer.initial_missing} & \leanname{LKStarG12FocusInitial}\\
+ & loss & \leanname{G12.Outer.insensitive_loss} & \leanname{LKStarG12Chase}\\
+ & other cut & \leanname{G12.Outer.loss_has_other} & \leanname{LKStarG12Last}\\
+ & persistence & \leanname{G12.Outer.Permanent.not_peak}\newline \leanname{G12.Outer.peak_choice} & \leanname{LKStarG12PeakChoice}\\
+Size bounds & unit-free & \leanname{Syn.linear_size}\newline \leanname{Syn.mixless_size} & \leanname{LKStarG13SizeLeast}\\
+ & constants & \leanname{Units.Structural.G13.Fam.linear_size}\newline \leanname{Units.Structural.G13.Fam.mixless_size} & \leanname{LKStarG13UnitSize}\\
+Small families & four pairs & \leanname{Syn.Need.Act.o2_needed}\newline \leanname{Syn.Need.Act.o3cd_needed}\newline \leanname{Syn.Need.Act.right_needed}\newline \leanname{Syn.Need.Act.left_needed} & \leanname{LKStarG11Models}\\
+\addlinespace[4pt]
+\multicolumn{4}{@{}l}{\textit{Shortest representatives in \cref{sec:simplicity}}}\\*[1pt]
+$\LKs$ & length & \leanname{Shortest.strong_constant} & \leanname{LKStarShortestCore}\\
+\Cref{lem:length} & identity & \leanname{Shortest.account}\newline \leanname{Shortest.root_bound} & \leanname{LKStarShortestSize}\\
+Examples & root bound & \leanname{Shortest.four_three_optimal}\newline \leanname{Shortest.pairs_optimal} & \leanname{LKStarShortestExamples}\\
+\Cref{thm:shortest} & collection & \leanname{Shortest.gc_mix_bound}\newline \leanname{Shortest.weak_minimum} & \leanname{LKStarShortestCore}\\
+ & expansion & \leanname{Shortest.score_proof}\newline \leanname{Shortest.forest_minimum}\newline \leanname{Shortest.decoded_minimum} & \leanname{LKStarShortestForest}\\
+ & finite sum & \leanname{Shortest.finite_minimum} & \leanname{LKStarShortestMix}\\
+ & without $\Mix$ & \leanname{Shortest.mixfree_bound}\newline \leanname{Shortest.same_minimum_iff}\newline \leanname{Shortest.five_minima} & \leanname{LKStarShortestMix}\\
+\Cref{prop:endpoint} & lower bound & \leanname{Shortest.endpoint_lower} & \leanname{LKStarShortestDepth}\\
+ & two placements & \leanname{Shortest.placement_gap}\newline \leanname{Shortest.placement_noniso} & \leanname{LKStarShortestGap}\\
+\addlinespace[4pt]
+\multicolumn{4}{@{}l}{\textit{Exact minima in \cref{sec:least}}}\\*[1pt]
+\Cref{lem:budget} & removing $\Mix$ & \leanname{Shortest.eliminate_cost}\newline \leanname{Shortest.mixfree_upper} & \leanname{LKStarShortestUpper}\\
+ & length bound & \leanname{Shortest.DP.budget_suffices} & \leanname{LKStarShortestScan}\\
+\Cref{thm:table} & both systems & \leanname{Shortest.DP.length_iff} & \leanname{LKStarShortestRules}\\
+ & soundness & \leanname{Shortest.DP.table_sound} & \leanname{LKStarShortestTable}\\
+ & coverage & \leanname{Shortest.DP.table_covers} & \leanname{LKStarShortestCover}\\
+ & readout & \leanname{Shortest.DP.matches_iff} & \leanname{LKStarShortestTarget}\\
+ & exactness & \leanname{Shortest.DP.solve_exact}\newline \leanname{Shortest.DP.no_representative} & \leanname{LKStarShortestAnswer}\\
+ & minima & \leanname{Shortest.DP.weak_mixfree_minimum}\newline \leanname{Shortest.DP.full_minimum} & \leanname{LKStarShortestAnswer}\\
+\Cref{prop:sharp} & lower bound & \leanname{Shortest.Shallow.layer_lower}\newline \leanname{Shortest.Shallow.three_per_mix} & \leanname{LKStarShortestSharp}\\
+\addlinespace[4pt]
+\multicolumn{4}{@{}l}{\textit{Proof of \cref{thm:input-comparison} and \cref{app:comparison}}}\\*[1pt]
+\Cref{app:ranking} & two directions & \leanname{G12.Fibres.ranked_word}\newline \leanname{G12.Fibres.word_realized} & \leanname{LKStarG12TimingWords}\\
+ & timing & \leanname{G12.Fibres.timing_iff} & \leanname{LKStarG12Timing}\\
+\Cref{app:rectangle} & closure & \leanname{G12.Probes.Closed} & \leanname{LKStarG12ProbeLaws}\\
+ & two orders & \leanname{G12.Probes.tiled_iff} & \leanname{LKStarG12Corners}\\
+ & lower bound & \leanname{G12.Probes.accept} & \leanname{LKStarG12ProbeLower}\\
+ & upper bound & \leanname{G12.Probes.example_closed} & \leanname{LKStarG12ProbeUpper}\\
+ & exactness & \leanname{G12.Probes.mandatory_iff}\newline \leanname{G12.Probes.spectrum_forces} & \leanname{LKStarG12Spectrum}\\
+\Cref{eq:detect} & detection & \leanname{G12.Probes.detect_iff}\newline \leanname{G12.Probes.recognized_iff}\newline \leanname{G12.Probes.detect_word} & \leanname{LKStarG12ProbeDetect}\\
+\end{longtable}
+}

@@ -1,0 +1,11 @@
+#include "core.h"
+// stdin: formula, pieces, optional run line. eval verbose [seed seconds]
+int main(int c,char**a){ verbose=c>1?atoi(a[1]):1; if(getenv("SHARE")) shareAll=1; string line; getline(cin,line); istringstream in(line); root=parse(in); fin(); vector<string> run;
+  while(getline(cin,line)){ if(line.empty()) continue; istringstream q(line); string s,x; q>>s; if(s=="run"){ while(q>>x) run.push_back(x); continue; } Pc p{s=="Y",0,false}; while(q>>x){ size_t k=x.find('~'); if(k!=string::npos){ p.link=true; p.u|=1u<<(stoi(x.substr(0,k))-1); p.u|=1u<<(stoi(x.substr(k+1))-1);} else p.u|=1u<<(stoi(x)-1);} P.push_back(p); }
+  printf("%s families %s\n",show(root).c_str(),families()?"ok":"NOT ok");
+  if(!run.empty()&&c<=2){ ord.clear(); for(auto&x:run){ M mk=0; for(char ch:x) mk|=(M)1<<(ch-'1'); int f=-1; for(size_t v=0;v<T.size();v++) if(T[v].mask==mk) f=v; if(f<0){ printf("no node %s\n",x.c_str()); return 1;} ord.push_back(f);} setT(); double e=energy(); printf("energy %.6f\n",e); return 0; }
+  int vb=verbose; verbose=0; R.seed(c>2?atoi(a[2]):1); double lim=c>3?atof(a[3]):20; auto t0=chrono::steady_clock::now(); auto el=[&](){return chrono::duration<double>(chrono::steady_clock::now()-t0).count();}; double gb=1e18; vector<int> go; long long ev=0,rs=0; M tx=0; for(auto&p:P) tx|=p.u;
+  while(el()<lim&&gb>1e-12){ rs++; ord.clear(); vector<char> dn(T.size(),0); vector<int> items; for(size_t v=0;v<T.size();v++) if(T[v].op>=0||(tx&T[v].mask)) items.push_back(v);
+    while(ord.size()<items.size()){ vector<int> av; for(int v:items) if(!dn[v]&&(T[v].par<0||dn[T[v].par])) av.push_back(v); int v=av[R()%av.size()]; dn[v]=1; ord.push_back(v);} setT(); cap=1e18; double E=energy(); ev++; double t1=el(),dur=3; 
+    while(el()-t1<dur&&el()<lim&&E>1e-12){ double temp=0.5*(1-(el()-t1)/dur)+0.01; auto o0=ord; int i=R()%m,j=R()%m; if(i==j) continue; int v=ord[i]; ord.erase(ord.begin()+i); ord.insert(ord.begin()+j,v); setT(); if(!order_ok()){ ord=o0; setT(); continue; } double u=(R()%1000000+1)/1e6; cap=E-temp*log(u); double e=energy(); ev++; if(e<=cap) E=e; else { ord=o0; setT(); } if(E<gb){gb=E;go=ord;} } if(E<gb){gb=E;go=ord;} }
+  ord=go; setT(); printf("best %.6f after %lld runs, %lld restarts: run%s\n",gb,ev,rs,runs().c_str()); cap=1e18; if(vb){ verbose=vb; energy(); } }

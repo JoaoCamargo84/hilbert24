@@ -1,0 +1,15 @@
+# Lean / Lake build artifacts and dependencies (~8 GB)
+.lake/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Scratch files and archive
+/tmp/
+/unfinished/
+/hilbert24.zip
+
+# Optional: uncomment if you don't want PDFs/reference papers (~9.4 MB) in Git
+papers/
+learning/

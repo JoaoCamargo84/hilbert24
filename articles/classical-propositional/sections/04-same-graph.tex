@@ -1,0 +1,215 @@
+\section{Which proofs have the same graph?}
+\label{sec:kernel}
+
+\subsection{Without weakening: permutations}
+
+Two neighbouring rules of a proof are \emph{independent} if neither uses a formula
+that the other one produces. The two rules at the bottom of \cref{fig:first} are
+an example. Exchanging them changes neither the axioms nor the drawing.
+
+Let $\approx$ be the smallest equivalence relation on proofs in $\LKs$ that is
+preserved when a subproof is replaced by an equivalent one, and that
+contains
+\begin{itemize}
+\item the exchange of two neighbouring independent rules, where each rule is
+  $\vee_0$, $\vee_1$, $\vee$, $\Ct$, $\wedge$ or $\Mix$,
+\item commutativity and associativity of $\Mix$, and
+\item commutativity and associativity of contraction: the two copies of $A$ may
+  change places, and three copies of $A$ may be contracted in either order.
+\end{itemize}
+These are 24 families of moves. \Cref{app:permutations} lists them. No
+move copies or deletes a rule, so equivalent proofs have the same number of rules
+of each kind.
+
+McKinley~\cite{McKinley} translates proofs in $\LKs$ into \emph{expansion nets}. An
+expansion net has one tree for each formula of $\Gamma$, and axiom links between
+the leaves of the trees. If a conjunction was contracted, its node in the tree
+lists the $\wedge$-rules that introduced the copies.
+
+\begin{theorem}
+\label{thm:star}
+For two proofs $\pi$ and $\pi'$ of $\Gamma$ in $\LKs$ the following are equivalent.
+\begin{enumerate}[label=(\alph*)]
+\item $\cp(\pi)\iso\cp(\pi')$.
+\item The expansion nets of $\pi$ and $\pi'$ are isomorphic.
+\item $\pi\approx\pi'$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Idea of the proof]
+\emph{(a) and (b).} The expansion net can be read off the graph. Let $A\wedge B$ be
+a conjunction in $\Gamma$, and consider the subgraph on the vertices over
+$A\wedge B$. Each $\wedge$-rule that introduces a copy of $A\wedge B$ joins a
+nonempty set of vertices over $A$ to a nonempty set of vertices over $B$, so these
+vertices are connected. Between vertices that belong to different copies there are
+no edges. Hence the $\wedge$-rules for $A\wedge B$ correspond to the connected
+components of this subgraph. Repeating the argument inside $A$ and $B$ recovers
+the whole tree.
+
+\emph{(b) implies (c).} We use induction on $\pi$ and rearrange $\pi'$ until it ends
+with the same rule as $\pi$. There are four cases, one for each kind of last rule.
+For $\vee$ one shows that the rule can always be moved to the bottom. For
+contraction one collects all contractions of a formula at the bottom of the proof
+and regroups them. For $\Mix$ and $\wedge$ one shows that a proof can be split as
+soon as its net can be split. The exchange of two $\wedge$-rules is needed only in
+the last case. After the last rules agree, the premises have isomorphic nets, and
+the induction hypothesis applies.
+\end{proof}
+
+By the theorem, the combinatorial proof determines how many rules of each
+kind a proof in $\LKs$ has. \Cref{sec:image} shows how to count the $\Mix$ rules
+directly.
+
+\subsection{With weakening: garbage collection}
+
+Permutations are no longer sufficient in $\LKw$ and $\LK$. The proofs $U$ and $V$ in
+\cref{fig:dead} have the same combinatorial proof. But $U$ has four rules and $V$
+has three (counting axioms), and no permutation changes the number of rules.
+
+The proof $U$ contains a part that does not contribute to $\cp(U)$. In general these
+parts are found as follows. Start with the formulas introduced by weakening. If one
+conjunct of an $\wedge$-rule is unused, then everything that is linked to the other
+conjunct is useless too. An axiom with a useless literal is dropped, and so
+is a rule whose inputs have all become useless. If both conjuncts of an
+$\wedge$-rule are unused, then its premises are still needed for their side
+formulas, and it becomes a $\Mix$ rule. The process ends with a proof in $\LKs$ of those formulas of
+$\Gamma$ that are still used. Weakening the other formulas in again gives a proof of
+$\Gamma$. We call it the \emph{garbage-collected} proof $\gc(\pi)$.
+
+\begin{theorem}
+\label{thm:garbage}
+Let $\pi$ and $\pi'$ be proofs of $\Gamma$ in $\LKw$.
+\begin{enumerate}[label=(\alph*)]
+\item The drawing of $\gc(\pi)$ is the hub of the drawing of $\pi$. In particular
+  $\cp(\gc(\pi))\iso\cp(\pi)$.
+\item $\cp(\pi)\iso\cp(\pi')$ if and only if $\pi$ and $\pi'$ are related by
+  permutations and by steps that replace a subproof $\rho$ by $\gc(\rho)$ or the reverse.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Idea of the proof]
+Part (a) is an induction on $\pi$. One has to keep track of the set of formulas that
+are declared useless from below. The interesting case is $\wedge$: if vertices over
+both conjuncts survive, then the new edges make all of them lift. If one side has no
+vertices, then no vertex on the other side can lift. For (b), $\gc(\pi)$ and
+$\gc(\pi')$ consist of proofs in $\LKs$ followed by weakenings, and
+\cref{thm:star} applies to the proofs in $\LKs$.
+\end{proof}
+
+\begin{remark}
+\label{rem:coarse}
+A simpler rule would delete the whole second premise of an $\wedge$-rule whenever the
+first conjunct is unused. This is too coarse. Suppose that the first premise proves
+$p,\nt p,q$ by weakening $q$ and the second one proves $r,\nt r,u,\nt u$ by
+$\Mix$. An $\wedge$-rule on $q\wedge r$ makes the link on $r$ useless, but the
+link on $u$ stays in the combinatorial proof. The example is from Hughes~\cite[\S7]{HughesInvariants}.
+\end{remark}
+
+\subsection{Local moves with marks}
+
+Garbage collection removes subproofs of any size in one step. To obtain local moves,
+we record in the proof itself which formulas are known to be useless. A
+\emph{marked proof} may contain two additional constructs:
+\begin{itemize}
+\item a \emph{mark} $\mk_A\,\pi$ on a formula $A$ in the conclusion of a subproof
+  $\pi$. It says that the rest of the proof does not use this occurrence of $A$. The
+  hub of a marked proof may not contain a vertex over a marked formula.
+\item the \emph{empty proof} $\emp$, whose conclusion is the empty sequent.
+\end{itemize}
+
+We write proofs as terms, for example $U=\wedge(\Wk_c\,\ax(d,\nt d),\ \ax(b,\nt b))$.
+The moves for marked proofs are listed in \cref{app:marked}. They are of the
+following kinds.
+\begin{enumerate}[label=(\arabic*)]
+\item Weakening can be exchanged with every rule that does not use the weakened formula.
+\item A weakening of an input of a rule can be simplified. For example,
+  $\Ct(\Wk_A\,\pi)=\pi$, and
+  $\wedge(\Wk_A\,\pi,\Wk_B\,\rho)=\Wk_{A\wedge B}\,\Mix(\pi,\rho)$.
+\item If one conjunct of an $\wedge$-rule is weakened, then the other conjunct may be
+  marked: $\wedge(\Wk_A\,\pi,\ \rho)=\wedge(\Wk_A\,\pi,\ \mk_B\,\rho)$.
+\item A mark moves upwards, from the conclusion of a rule to its premises.
+\item An axiom with a marked literal becomes two weakenings of the empty proof, for
+  example $\mk_b\,\ax(b,\nt b)=\Wk_b\,\Wk_{\nt b}\,\emp$. A mark on a weakened formula
+  disappears.
+\item The empty proof is the unit of $\Mix$: $\Mix(\pi,\emp)=\pi=\Mix(\emp,\pi)$.
+\end{enumerate}
+Each move looks at a bounded number of rules, and none copies or deletes
+a subproof.
+
+\begin{example}
+\label{ex:marks}
+The proofs $U$ and $V$ of \cref{fig:dead} are related as follows.
+\begin{align*}
+U &= \wedge\bigl(\Wk_c\,\ax(d,\nt d),\ \ax(b,\nt b)\bigr)\\
+  &= \wedge\bigl(\Wk_c\,\ax(d,\nt d),\ \mk_b\,\ax(b,\nt b)\bigr) && \text{(3) create a mark}\\
+  &= \wedge\bigl(\Wk_c\,\ax(d,\nt d),\ \Wk_b\,\Wk_{\nt b}\,\emp\bigr) && \text{(5) delete the axiom}\\
+  &= \Wk_{\nt b}\,\wedge\bigl(\Wk_c\,\ax(d,\nt d),\ \Wk_b\,\emp\bigr) && \text{(1) exchange weakenings}\\
+  &= \Wk_{\nt b}\,\Wk_{c\wedge b}\,\Mix\bigl(\ax(d,\nt d),\ \emp\bigr) && \text{(2) both conjuncts weakened}\\
+  &= \Wk_{\nt b}\,\Wk_{c\wedge b}\,\ax(d,\nt d) && \text{(6) unit of }\Mix\\
+  &= \Wk_{c\wedge b}\,\Wk_{\nt b}\,\ax(d,\nt d) \;=\; V && \text{(1) exchange weakenings}
+\end{align*}
+\end{example}
+
+For full $\LK$ two further moves are needed. The first concerns contraction of a disjunction:
+contracting $A\vee B$ after two $\vee$-rules is the same as contracting $A$ and
+$B$ separately and then applying one $\vee$-rule. The second one expands an axiom on a compound
+formula by one step.
+
+\begin{theorem}
+\label{thm:marked}
+Let $\pi$ and $\pi'$ be proofs of $\Gamma$ in $\LKw$, or in $\LK$. Then
+$\cp(\pi)\iso\cp(\pi')$ if and only if a finite sequence of permutations and marked
+moves transforms $\pi$ into $\pi'$, such that every intermediate object is a
+marked proof of $\Gamma$.
+\end{theorem}
+
+\begin{proof}[Idea of the proof]
+Each move preserves the hub. For the other direction it suffices, by
+\cref{thm:garbage}, to transform $\pi$ into $\gc(\pi)$ by marked moves. A mark is
+created at an $\wedge$-rule with one weakened conjunct. It moves up to the axioms and
+removes them. The weakenings and empty proofs that remain move down, where (2) and
+(6) absorb them. For $\LK$ one first removes contractions of disjunctions and axioms
+on compound formulas. This does not change the drawing.
+\end{proof}
+
+\subsection{Without the Mix rule}
+
+Now let both proofs be without $\Mix$, and suppose that we want all proofs
+in between to be without $\Mix$ as well. This is a real restriction, because garbage collection can
+turn an $\wedge$-rule into a $\Mix$ rule.
+
+\begin{example}
+\label{ex:fivenodes}
+Let $D$ be the axiom on $d,\nt d$ and $E$ the axiom on $e,\nt e$. The proofs
+\[
+P=\wedge(\Wk_a\,D,\ \Wk_a\,E)\qquad\text{and}\qquad Q=\wedge(\Wk_a\,E,\ \Wk_a\,D)
+\]
+prove $d,\nt d,e,\nt e,a\wedge a$. Both have the same combinatorial proof, two links
+without an edge. With $\Mix$ they are related, since both are equal to
+$\Wk_{a\wedge a}\,\Mix(D,E)$.
+\end{example}
+
+\begin{proposition}
+\label{prop:fivenodes}
+The proofs $P$ and $Q$ of \cref{ex:fivenodes} have isomorphic combinatorial proofs, but
+permutations and garbage collection do not connect them through proofs without $\Mix$.
+\end{proposition}
+
+The proof uses an invariant that is computed from the order of the axioms from left to
+right. Marked proofs avoid the obstacle. It is enough to replace the moves (6) by
+\[
+\wedge(\Wk_A\,\pi,\ \Wk_B\,\emp)=\Wk_{A\wedge B}\,\pi
+\qquad\text{and}\qquad
+\wedge(\Wk_A\,\emp,\ \Wk_B\,\pi)=\Wk_{A\wedge B}\,\pi .
+\]
+
+\begin{theorem}
+\label{thm:mixfree}
+Let $\pi$ and $\pi'$ be proofs of $\Gamma$ in $\LKw$ or $\LK$, both without $\Mix$. Then
+$\cp(\pi)\iso\cp(\pi')$ if and only if permutations and marked moves, including the two
+above, transform $\pi$ into $\pi'$ through marked proofs of $\Gamma$ without $\Mix$.
+\end{theorem}
+
+For $P$ and $Q$, the path introduces a second copy of $a\wedge a$ by a
+contraction, moves the two axioms past each other with the help of this copy, and removes it
+again.
