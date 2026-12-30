@@ -9,7 +9,8 @@ on:
     inputs:
       reference:
         description: Reviewed commit or tag containing the reference challenge
-        required: true
+        required: false
+        default: "2dd9031783f1a0ff33930c0a258c7c35d2dd35df8d776b81b2d3a30751bc4140"
         type: string
 
 permissions:
@@ -17,6 +18,7 @@ permissions:
 
 env:
   LEAN_NUM_THREADS: "2"
+  REFERENCE_COMMIT: "2dd9031783f1a0ff33930c0a258c7c35d2dd35df8d776b81b2d3a30751bc4140"
 
 jobs:
   project:
@@ -68,14 +70,13 @@ jobs:
         run: lake check --paranoid
 
   compare:
-    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     steps:
       - name: Check out the reviewed reference
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.pull_request.base.sha || inputs.reference }}
+          ref: ${{ github.event.pull_request.base.sha || inputs.reference || env.REFERENCE_COMMIT }}
           persist-credentials: false
       - name: Free runner disk space
         run: |
@@ -106,7 +107,7 @@ jobs:
         run: |
           git rev-parse HEAD
           python3 -B verification/audit.py --export "$RUNNER_TEMP/reference.ndjson"
-          rm -rf "$HOME/.cache/mathlib"
+          rm -rf "$HOME/.cache/mathlib" .lake/build
       - name: Check out the proposed revision separately
         uses: actions/checkout@v7
         with:
@@ -117,6 +118,8 @@ jobs:
           if cmp -s lake-manifest.json candidate/lake-manifest.json; then
             mkdir -p candidate/.lake
             mv .lake/packages candidate/.lake/packages
+          else
+            rm -rf .lake/packages
           fi
       - name: Compare using the reference toolchain and configuration
         run: |

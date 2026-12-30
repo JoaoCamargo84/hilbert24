@@ -63,10 +63,10 @@ The audit prints the SHA-256 digest of the reference file. Record both commits, 
 |---|---|---|
 | `lake build` and the reference audit | Pushes to main or master, pull requests, manual runs and published releases | The public imports and the written signatures elaborate, and the selected names pass the axiom audit. |
 | `lake check` | Ordinary runs | Lake replays the default targets and checks axiom use. |
-| `lake comparator` with an external reference | Pull requests and manual runs | The 11 named theorems pass comparison with the base commit or a separately selected reference and their proofs pass kernel checking. |
+| `lake comparator` with an external reference | Pushes to main or master, pull requests, manual runs and published releases | The 11 named theorems pass comparison with the PR base commit, a manually selected reference or the pinned reviewed baseline (`2dd9031`), and their proofs pass kernel checking. |
 | `lake check --paranoid` | Published releases | Lake also requires the bundled external checkers to accept the export. |
 
-The first revision containing this configuration needs a human review of the theorem statements and underlying definitions. A base revision without this configuration cannot supply the reference. When the baseline is in place, use the manual workflow to compare a candidate with a specific reviewed commit or tag. A workflow definition alone supplies no evidence of a successful run.
+The first revision containing this configuration needs a human review of the theorem statements and underlying definitions. A base revision without this configuration cannot supply the reference. The [Linux workflow](../.github/workflows/verify.yml) pins `2dd9031783f1a0ff33930c0a258c7c35d2dd35df8d776b81b2d3a30751bc4140` as the default reviewed baseline for pushes, published releases and manual runs, and uses the base commit on pull requests; supply another commit or tag in the manual workflow to compare against a different reviewed revision. A workflow definition alone supplies no evidence of a successful run.
 
 ### Local validation of the layout change
 
@@ -85,4 +85,4 @@ This records a check of the move using local artifacts. Sandboxed `lake check`, 
 1. Before starting a proof, write down the exact quantified statement, definitions and conventions for the logic. For an open problem, link the proposal from [open questions](../OPEN_QUESTIONS.md).
 2. Review the statement and its dependencies separately from the proof. Keep the original statement available for review if a correction becomes necessary.
 3. Once the theorem is checked, add its signature to the reference module and its qualified name to the configuration and table. For a new logic, give the challenge a matching public solution module.
-4. Run the local audit and review the baseline change. Later comparisons should use that reviewed revision. The comparison checks preservation of a formal statement. Its correspondence with the paper still requires mathematical review.
+4. Run the local audit and review the baseline change. Update the pinned reference commit in the [Linux workflow](../.github/workflows/verify.yml) once the new baseline is reviewed so later comparisons use that revision. The comparison checks preservation of a formal statement. Its correspondence with the paper still requires mathematical review.

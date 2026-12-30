@@ -40,7 +40,7 @@ The [verification record](../../verification/README.md) gives the exact scope an
 python -B verification/audit.py
 ```
 
-On Linux with Bubblewrap, `lake check` replays the default targets. For a comparison across revisions, export the challenge from a reviewed checkout and supply that file and its configuration to `lake comparator` in the candidate checkout. The [workflow](../../.github/workflows/verify.yml) does this for pull requests. Keep the reference outside the candidate checkout.
+On Linux with Bubblewrap, `lake check` replays the default targets. For a comparison across revisions, export the challenge from a reviewed checkout and supply that file and its configuration to `lake comparator` in the candidate checkout. The [workflow](../../.github/workflows/verify.yml) runs this comparison against the base commit on pull requests and against the pinned reviewed baseline (or a manually specified reference) on pushes, releases and manual runs. Keep the reference outside the candidate checkout.
 
 ## Classical propositional results
 
